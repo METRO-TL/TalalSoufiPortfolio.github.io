@@ -1,0 +1,528 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>TALAL SOUFI PORTFOLIO</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+		<style>
+  #lightbox-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 9999;
+    justify-content: center; align-items: center;
+  }
+  #lightbox-overlay.active { display: flex; }
+  #lightbox-overlay img {
+    max-width: 90vw; max-height: 85vh;
+    border-radius: 6px; user-select: none;
+  }
+  .lb-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer; padding: 0 1rem;
+  opacity: 0.85; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+}
+.lb-arrow:hover, .lb-arrow:focus-visible, .lb-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  opacity: 1;
+  transform: translateY(-50%) scale(1.4);
+}
+#lb-prev { left: 20px; transform-origin: left center; }
+#lb-next { right: 20px; transform-origin: right center; }
+#lb-close {
+  position: absolute; top: 15px; right: 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer;
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: color 0.3s, transform 0.3s;
+}
+#lb-close:hover, #lb-close:focus-visible, #lb-close:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: scale(1.2);
+}
+#lb-prev { left: 10px; }
+#lb-next { right: 10px; }
+  #lb-close {
+    position: absolute; top: 15px; right: 20px;
+    color: #fff; font-size: 2rem; cursor: pointer;
+    background: none; border: none;
+  }
+  #lb-close {
+    position: absolute; top: 15px; right: 20px;
+    color: #fff; font-size: 2rem; cursor: pointer;
+    background: none; border: none;
+  }
+
+  .posts {
+    align-items: stretch;
+  }
+
+  .posts article {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .posts article p {
+    flex: 1;
+  }
+
+  .posts article .actions {
+    margin-top: auto;
+  }
+
+  .posts article .image.fit img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+  .posts article header {
+  min-height: 80px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.posts article header h2 {
+  margin: 0;
+  padding: 0;
+}
+
+.side-dash-nav {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 1000;
+}
+.side-dash-nav a {
+  display: block;
+  width: 18px;
+  height: 3px;
+  background: #555;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.side-dash-nav a:hover {
+  background: #2b77c2;
+}
+.side-dash-nav a.active {
+  width: 34px;
+  background: #2b77c2;
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid rgba(0,0,0,0.5);
+  margin: 3em 0;
+}
+
+.lang-switch {
+  position: fixed;
+  top: 10px;
+  left: 20px;
+  z-index: 1001;
+  font-weight: bold;
+  font-family: "Source Sans Pro", Helvetica, sans-serif;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  background: none;
+  border: none;
+  transition: color 0.3s ease;
+}
+.lang-switch:hover {
+  color: #4b6b8b;
+}
+
+.lang-switch.alt {
+  background-color: rgba(255, 255, 255, 0.875);
+  box-shadow: 0 0.125rem 0.75rem 0 rgba(30, 37, 45, 0.25);
+  color: #212931;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0px;
+}
+
+.lang-switch.alt:hover {
+  color: #4b6b8b;
+}
+</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper" class="fade-in">
+				<a id="top"></a>
+
+				<!-- Intro -->
+					<div id="intro">
+						<h1>TALAL SOUFI PORTFOLIO<br />
+						</h1>
+						<p>From schematic to system, one build at a time. Connect with me on <a href= "https://www.linkedin.com/in/talal-soufi-8213a02b4/"target= "_blank">LinkedIn</a>
+					    </p>
+					</div>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li class="active"><a href="/EN/HOME.html">HOME</a></li>
+							<li><a href="/EN/ABOUT.html">ABOUT</a></li>
+						</ul>
+						<ul class="icons">						
+									<li><a href="https://www.instagram.com/tl_metro/?hl=en"target= "_blank" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
+									<li><a href="https://github.com/METRO-TL"target= "_blank" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+									<li><a href="https://www.linkedin.com/in/talal-soufi-8213a02b4/" target="_blank" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+						</ul>
+					</nav>
+
+					          <!-- Side dash navigation -->
+            <nav class="side-dash-nav">
+                <a href="#top" aria-label="Top of page"></a>
+				<a href="#section1" aria-label="Section 1"></a>
+				<a href="#section2" aria-label="Section 2"></a>
+				<a href="#section3" aria-label="Section 3"></a>
+				<a href="#section4" aria-label="Section 4"></a>
+                <a href="#end" aria-label="End of page"></a>
+            </nav>
+
+			<a href="/TR/ANA SAYFA.html" class="lang-switch">TR</a>
+
+				<!-- Main -->
+					<div id="main">
+
+						<!-- Featured Post -->
+							<article class="post featured">
+								<header class="major">	
+									<a id="section1"></a>					
+									<h2>LABORATORY SCALE<br />
+									SMART-GRID TESTBED</h2>
+									<p>A fully integrated Power/Smart-Grid system for testing and development purposes, a system<br />
+									that can simulate real-world conditions, and can execute complex scenarios<br />
+								    regarding power distribution and management.</p>
+								</header>
+								<a href="javascript:void(0)" class="image main"><img src="/images/Second.jpeg" alt="" /></a>
+								<ul class="actions special">
+									<li><a href="/EN/LABORATORY SCALE SMART-GRID TESTBED.html" class="button large">DETAILS</a></li>
+								</ul>
+							</article>
+
+						<!-- Posts -->
+							<section class="posts">
+								<article>
+									<header>
+										<a id="section2"></a>
+										<h2>DUAL OUTPUT POWER SUPPLY</h2>
+									</header>
+									<a href="javascript:void(0)" class="image fit"><img src="/images/Q5.jpeg" alt="" /></a>
+									<p>One of my first hands-on experience projects, a power supply designed for dual-output functionality, 30V/10A DC output and a 0-24V/3A AC output.</p>
+									<ul class="actions special">
+										<li><a href="/EN/DUAL OUTPUT POWER SUPPLY.html" class="button">DETAILS</a></li>
+									</ul>
+								</article>
+								<article>
+									<header>
+										<h2>DUAL OUTPUT HYBRID GENERATOR</h2>
+									</header>
+									<a href="javascript:void(0)" class="image fit"><img src="/images/B12.jpeg" alt="" /></a>
+									<p>A portable hybrid generator with 2 DC outputs (5V/3A and 12V/5A), works with mechanical and solar power sources.</p>
+									<ul class="actions special">
+										<li><a href="/EN/DUAL OUTPUT HYBRID GENERATOR.html" class="button">DETAILS</a></li>
+									</ul>
+								</article>
+								<article>
+									<header>
+										<a id="section3"></a>
+										<h2>PROJECTS</h2>
+									</header>
+									<a href="javascript:void(0)" class="image fit"><img src="/images/N1.jpeg" alt="" /></a>
+									<p>Various projects I have worked on, including circuit designs, embedded systems, and power electronics applications.</p>
+									<ul class="actions special">
+										<li><a href="/EN/PROJECTS.html" class="button">DETAILS</a></li>
+									</ul>
+								</article>
+								<article>
+									<header>
+										<h2>3D DESIGNS AND PRINTING</h2>
+									</header>
+									<a href="javascript:void(0)" class="image fit"><img src="/images/A1.jpg" alt="" /></a>
+									<p>It started as a hobby with texturing and animations but now it evolved into a passion for 3D modeling and printing.</p>
+									<ul class="actions special">
+										<li><a href="/EN/3D DESIGNS AND PRINTING.html" class="button">DETAILS</a></li>
+									</ul>
+								</article>
+								<article>
+									<header>
+										<a id="section4"></a>
+										<h2>PCB DESIGNS AND SCHEMATICS</h2>
+									</header>
+									<a href="javascript:void(0)" class="image fit"><img src="/images/M1.png" alt="" /></a>
+									<p>Various PCB designs and schematics I have created for different projects.</p>
+									<ul class="actions special">
+										<li><a href="/EN/PCB DESIGNS AND SCHEMATICS.html" class="button">DETAILS</a></li>
+									</ul>
+								</article>
+								<article>
+									<header>
+										<h2>LABORATORY EXPERIENCE</h2>
+									</header>
+									<a href="javascript:void(0)" class="image fit"><img src="/images/K1.jpeg" alt="" /></a>
+									<p>My experience in laboratory settings, including hands-on work with various electronic components and electrical equipment, such as generators, motors, transformers etc.</p>
+									<ul class="actions special">
+										<li><a href="/EN/LABORATORY EXPERIENCE.html" class="button">DETAILS</a></li>
+									</ul>
+								</article>
+							</section>
+
+						<!-- Footer -->
+							<footer>
+								<div class="pagination">
+									<!--<a href="#" class="previous">Prev</a>-->
+									<a href="#" class="page active">1</a>
+								</div>
+							</footer>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section>
+							<form method="post" action="https://formspree.io/f/mqevzvzp">
+								<div class="fields">
+									<div class="field">
+  <label for="name">Name</label>
+  <input type="text" name="name" id="name" autocomplete="name" />
+</div>
+<div class="field">
+  <label for="email">Email</label>
+  <input type="text" name="email" id="email" autocomplete="email" />
+</div>
+									<div class="field">
+										<label for="message">Message</label>
+										<textarea name="message" id="message" rows="3"></textarea>
+									</div>
+								</div>
+								<ul class="actions">
+									<li><input type="submit" value="Send Message" /></li>
+								</ul>
+							</form>
+						</section>
+						<section class="split contact">
+							<section class="alt">
+								<h3>Address</h3>
+								<p>Istanbul, Türkiye</p>
+							</section>
+							<section>
+								<h3>Phone</h3>
+								<p><a href="tel:+905348449139">+90 534 844 91 39</a></p>
+							</section>
+							<section>
+								<h3>Email</h3>
+								<p><a href="mailto:Talal2004soufi@gmail.com" >Talal2004soufi@gmail.com</a></p>
+							</section>
+							<section>
+								<h3>Social</h3>
+								<ul class="icons alt">
+									<li><a href="https://www.instagram.com/tl_metro/?hl=en"target= "_blank" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
+									<li><a href="https://github.com/METRO-TL"target= "_blank" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+									<li><a href="https://www.linkedin.com/in/talal-soufi-8213a02b4/" target="_blank" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+								</ul>
+							</section>
+						</section>
+					</footer>
+
+					<a id="end"></a>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; Talal soufi Portfolio</li><li>Design: <a href="https://www.instagram.com/tl_metro/?hl=en"target= "_blank">METRO</a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="/assets/js/jquery.min.js"></script>
+			<script src="/assets/js/jquery.scrollex.min.js"></script>
+			<script src="/assets/js/jquery.scrolly.min.js"></script>
+			<script src="/assets/js/browser.min.js"></script>
+			<script src="/assets/js/breakpoints.min.js"></script>
+			<script src="/assets/js/util.js"></script>
+			<script src="/assets/js/main.js"></script>
+			<div id="lightbox-overlay">
+  <button id="lb-close">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+    </svg>
+  </button>
+  <button class="lb-arrow" id="lb-prev">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <img id="lb-img" src="" alt="" />
+  <button class="lb-arrow" id="lb-next">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>>
+</div>
+
+            <script>
+  const lbImages = Array.from(document.querySelectorAll('.post.featured .image.main img, .posts article .image.fit img'));
+  let lbIndex = 0;
+  const overlay = document.getElementById('lightbox-overlay');
+  const lbImg = document.getElementById('lb-img');
+
+  lbImages.forEach((img, i) => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', () => { lbIndex = i; openLB(); });
+  });
+
+  function openLB() {
+    lbImg.src = lbImages[lbIndex].src;
+    overlay.classList.add('active');
+  }
+
+  document.getElementById('lb-close').addEventListener('click', () => overlay.classList.remove('active'));
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
+  document.getElementById('lb-prev').addEventListener('click', (e) => { e.stopPropagation(); lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length; openLB(); });
+  document.getElementById('lb-next').addEventListener('click', (e) => { e.stopPropagation(); lbIndex = (lbIndex + 1) % lbImages.length; openLB(); });
+</script>
+
+<script>
+(function(){
+  const sections = {
+    top: document.getElementById('top'),
+	section1: document.getElementById('section1'),
+	section2: document.getElementById('section2'),
+	section3: document.getElementById('section3'),
+	section4: document.getElementById('section4'),
+    end: document.getElementById('end')
+  };
+  const navLinks = document.querySelectorAll('.side-dash-nav a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.getElementById(this.getAttribute('href').slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function updateActive(){
+    const keys = Object.keys(sections).filter(key => sections[key]);
+
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2);
+    const atTop = window.scrollY <= 5;
+
+    let currentId = keys[0];
+
+    if (atTop) {
+      currentId = keys[0];
+    } else if (atBottom) {
+      currentId = keys[keys.length - 1];
+    } else {
+      let bestKey = keys[0];
+      let bestDist = -Infinity;
+      keys.forEach(key => {
+        const top = sections[key].getBoundingClientRect().top;
+        if (top <= 20 && top > bestDist) {
+          bestDist = top;
+          bestKey = key;
+        }
+      });
+      currentId = bestKey;
+    }
+
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateActive);
+  updateActive();
+})();
+
+(function(){
+  const langBtn = document.querySelector('.lang-switch');
+  const main = document.getElementById('main');
+
+  function updateLangBtn(){
+    if (!main || !langBtn) return;
+    const mainRect = main.getBoundingClientRect();
+    const btnRect = langBtn.getBoundingClientRect();
+    const mainTopY = mainRect.top + window.scrollY;
+
+    const btnCenterX = btnRect.left + (btnRect.width / 2);
+
+    const pastMainTop = (window.scrollY + 10) >= mainTopY;
+    const buffer = 10; // pixels of tolerance
+const overMainHorizontally = btnCenterX >= (mainRect.left - buffer) && btnCenterX <= (mainRect.right + buffer);
+
+    if (pastMainTop && overMainHorizontally) {
+      langBtn.classList.add('alt');
+    } else {
+      langBtn.classList.remove('alt');
+    }
+  }
+
+  window.addEventListener('scroll', updateLangBtn);
+  window.addEventListener('resize', updateLangBtn);
+  updateLangBtn();
+})();
+
+(function(){
+  const menuBtn = document.getElementById('navPanelToggle');
+  const main = document.getElementById('main');
+
+  function updateMenuBtn(){
+    if (!main || !menuBtn) return;
+    const mainRect = main.getBoundingClientRect();
+    const btnRect = menuBtn.getBoundingClientRect();
+    const mainTopY = mainRect.top + window.scrollY;
+
+    const btnCenterX = btnRect.left + (btnRect.width / 2);
+
+    const pastMainTop = (window.scrollY + 10) >= mainTopY;
+    const overMainHorizontally = btnCenterX >= mainRect.left && btnCenterX <= mainRect.right;
+
+    if (pastMainTop && overMainHorizontally) {
+      menuBtn.classList.add('alt');
+    } else {
+      menuBtn.classList.remove('alt');
+    }
+  }
+
+  window.addEventListener('scroll', updateMenuBtn);
+  window.addEventListener('resize', updateMenuBtn);
+  updateMenuBtn();
+})();
+</script>
+
+	</body>
+</html>

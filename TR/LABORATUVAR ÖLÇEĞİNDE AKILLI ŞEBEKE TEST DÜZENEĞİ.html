@@ -1,0 +1,529 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Project Name — TALAL SOUFI PORTFOLIO</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <link rel="stylesheet" href="/assets/css/main.css" />
+        <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+        <style>
+  .slideshow-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #111;
+}
+
+.slideshow-track {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.7s ease;
+  will-change: transform;
+}
+
+.slideshow-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+  .ss-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  font-size: 2rem;
+  cursor: pointer; padding: 0 0.8rem;
+  opacity: 0; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+  line-height: 1;
+}
+.ss-arrow:hover, .ss-arrow:focus-visible, .ss-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: translateY(-50%) scale(1.4);
+}
+.slideshow-wrap:hover .ss-arrow { opacity: 1; }
+.ss-prev { left: 6px; }
+.ss-next { right: 6px; }
+
+  #lightbox-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 9999;
+    justify-content: center; align-items: center;
+  }
+  #lightbox-overlay.active { display: flex; }
+  #lightbox-overlay img {
+    max-width: 90vw; max-height: 85vh; border-radius: 6px;
+  }
+  .lb-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer; padding: 0 1rem;
+  opacity: 0.85; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+}
+.lb-arrow:hover, .lb-arrow:focus-visible, .lb-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  opacity: 1;
+  transform: translateY(-50%) scale(1.4);
+}
+#lb-prev { left: 20px; transform-origin: left center; }
+#lb-next { right: 20px; transform-origin: right center; }
+#lb-close {
+  position: absolute; top: 15px; right: 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer;
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: color 0.3s, transform 0.3s;
+}
+#lb-close:hover, #lb-close:focus-visible, #lb-close:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: scale(1.2);
+}
+
+  .side-dash-nav {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 1000;
+}
+.side-dash-nav a {
+  display: block;
+  width: 18px;
+  height: 3px;
+  background: #555;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.side-dash-nav a:hover {
+  background: #2b77c2;
+}
+.side-dash-nav a.active {
+  width: 34px;
+  background: #2b77c2;
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid rgba(0,0,0,0.5);
+  margin: 3em 0;
+}
+
+.lang-switch {
+  position: fixed;
+  top: 10px;
+  left: 20px;
+  z-index: 1001;
+  font-weight: bold;
+  font-family: "Source Sans Pro", Helvetica, sans-serif;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  background: none;
+  border: none;
+  transition: color 0.3s ease;
+}
+.lang-switch:hover {
+  color: #4b6b8b;
+}
+
+.lang-switch.alt {
+  background-color: rgba(255, 255, 255, 0.875);
+  box-shadow: 0 0.125rem 0.75rem 0 rgba(30, 37, 45, 0.25);
+  color: #212931;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0px;
+}
+
+.lang-switch.alt:hover {
+  color: #4b6b8b;
+}
+</style>
+    </head>
+    <body class="is-preload">
+        <div id="wrapper">
+          <a id="top"></a>
+
+            <!-- Header -->
+            <header id="header">
+                <a href="/TR/ANA SAYFA.html" class="logo">ANA SAYFA</a>
+            </header>
+
+            <!-- Nav -->
+            <nav id="nav">
+                <ul class="links">
+                    <li><a href="/TR/ANA SAYFA.html">ANA SAYFA</a></li>
+                    <li><a href="/TR/HAKKINDA.html">HAKKINDA</a></li>
+                </ul>
+                <ul class="icons">
+                    <li><a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
+                    <li><a href="https://github.com/METRO-TL" target="_blank" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/talal-soufi-8213a02b4/" target="_blank" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </nav>
+
+            <!-- Side dash navigation -->
+            <nav class="side-dash-nav">
+                <a href="#top" aria-label="Top of page"></a>
+                <a href="#hardware" aria-label="Hardware section"></a>
+                <a href="#software" aria-label="Software section"></a>
+                <a href="#end" aria-label="End of page"></a>
+            </nav>
+
+            <a href="/EN/LABORATORY SCALE SMART-GRID TESTBED.html" class="lang-switch">EN</a>
+
+            <!-- Main -->
+            <div id="main">
+                <section class="post">
+                    <header class="major">
+                        <h2>LABORATUVAR ÖLÇEĞİNDE<br />
+									AKILLI ŞEBEKE TEST DÜZENEĞİ</h2>
+                        <p>Bu sistem, akıllı şebeke teknolojilerinin test edilmesi ve geliştirilmesi amacıyla tasarlanmıştır. Basitçe söylemek gerekirse, dahili röleler aracılığıyla jeneratörler, sensörler, yenilenebilir enerji kaynak modülleri, hata kodu göstergesi ve diğer bileşenleri simüle ederek gerçek bir elektrik şebekesinin çalışma prensibini modellemektedir.</p>
+                    </header>
+
+                    <h3 id="hardware" style="text-align:center; margin-top:2em;">DONANIM SİSTEMİ</h3>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/Fourth.jpeg" alt="" />
+    <img src="/images/Fifth.jpeg" alt="" />
+    <img src="/images/Board.png" alt="" />
+    <img src="/images/Pcb.png" alt="" />
+    <img src="/images/Third.jpeg" alt="" />
+    <img src="/images/first.png" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+                    <p style="text-align:center;"><a href="/TR/3D TASARIM VE BASKI.html#city">Fiziksel Sistem Tasarımı</a></p>
+
+                    <p>Bu test düzeneği, yaklaşık 1,5 m × 0,6 m × 0,5 m boyutlarında ve tüm modüller takılıyken yaklaşık 100 kg ağırlığında, ray montajlı ve tamamen bağımsız bir güç sistemidir. Metal bir şasi üzerine inşa edilmiştir ve temel sistem yeniden tasarlanmadan yeni üretim üniteleri veya röle modüllerinin kolayca eklenebilmesi amacıyla modüler bir yapıya sahiptir. Esasen, tüm bir elektrik şebekesinin fiziksel bir "breadboard" (prototipleme platformu) olarak düşünülebilir: gerçek jeneratörler, gerçek yükler ve gerçek anahtarlama donanımı kullanılır; ancak tüm sistem laboratuvar ölçeğine küçültülmüş olup 230 V AC ile çalışmaktadır.
+
+Sistem, gerçek bir elektrik şebekesini yansıtacak şekilde dört ana katmandan oluşmaktadır. Bunlar; üretim katmanı (geleneksel jeneratör simülasyonları ile güneş ve rüzgâr enerji modülleri), algılama katmanı (her üretim hattında bulunan akım sensörleri), kontrol ve anahtarlama katmanı (gömülü kontrol sistemi ve röleleri yöneten endüstriyel PLC) ile yük katmanıdır. Yük katmanı, yük atma (load shedding) durumlarında LED tabanlı ev yüklerinin fiziksel olarak sönmesini sağlayan görsel bir "akıllı şehir" modeli şeklinde tasarlanmıştır.
+
+Sistem tek bir gerilim seviyesinde çalışmaz; bunun yerine her biri farklı bir göreve hizmet eden dört ayrı gerilim alanı kullanır. Simüle edilen elektrik şebekesi için 230 V AC, PLC mantığı ve röle sürme işlemleri için 24 V DC, gömülü kontrol birimleri ve yardımcı sistemler için 8,4 V DC, sensörler ile düşük seviyeli kontrol elektroniği için ise 5 V DC kullanılmaktadır. Bu çok katmanlı yapı güvenlik amacıyla tasarlanmıştır. Yüksek güçlü anahtarlama işlemleri, tüm kontrol kararlarının 24 V röle/PLC katmanı üzerinden gerçekleştirilmesi sayesinde hassas kontrol devrelerinden fiziksel olarak izole edilmiştir. Böylece mikrodenetleyici hiçbir zaman doğrudan şebeke gerilimine temas etmez; yalnızca PLC ile haberleşir ve yüksek gerilim anahtarlama işlemleri güvenli şekilde endüstriyel PLC tarafından gerçekleştirilir.
+
+Algılama tarafında sistem genelinde yedi adet ACS712 Hall etkili akım sensörü kullanılmaktadır. Her üretim ünitesi için bir sensör bulunurken, inverter çıkışında da ek bir sensör yer almaktadır. Bu sensörler üzerinden geçen akımın oluşturduğu manyetik alanı ölçerek buna orantılı analog gerilim üretir ve bu değerler ATMEGA2560 tarafından analog girişler üzerinden okunur. Böylece her jeneratörün ürettiği akım, yenilenebilir enerji ve batarya grubundan inverterin sağladığı güç ile toplam sistem yükü gerçek zamanlı olarak izlenebilir. Elde edilen veriler; SCADA gösterge panelleri, otomatik güç dengeleme algoritmaları ve arıza tespit sistemi başta olmak üzere tüm üst seviye uygulamaların temel veri kaynağını oluşturur.
+
+ATMEGA2560, sistemin merkezi karar verme birimidir. Yaklaşık 2500 satırlık özel yazılımı, yedi sensörden gelen verileri sürekli okuyarak üretim ve tüketim arasındaki güç dengesini gerçek zamanlı hesaplar, güvenlik koşullarını değerlendirir ve hem kablosuz haberleşme modülü hem de PLC ile iletişimi yönetir. Ancak ATMEGA hiçbir zaman yüksek gerilimli donanımı doğrudan anahtarlamaz. Bu görev tamamen PLC'ye bırakılmıştır. Böylece yazılımda oluşabilecek olası bir hata, 230 V çalışan bir rölenin yanlışlıkla enerjilenmesine neden olamaz. ATMEGA yalnızca komut üretir, PLC ise bu komutları güvenli şekilde uygular.
+
+Sistemde üç farklı haberleşme protokolü kullanılmaktadır. ATMEGA ile ESP8266 arasında seri TX/RX haberleşmesi, ATMEGA ile PLC arasında RS-485 üzerinden Modbus haberleşmesi (MAX485 dönüştürücüsü aracılığıyla) ve ayrıca ATMEGA-PLC hattı üzerinde elektriksel parazitlerden kaynaklanabilecek bozuk komutları tespit edip engellemek amacıyla geliştirilmiş özel bir CRC doğrulama mekanizması bulunmaktadır.
+
+ESP8266 modülünün tek görevi güvenilir bir Wi-Fi köprüsü oluşturmaktır. Kendi başına hiçbir kontrol kararı vermez; yalnızca ATMEGA ile SCADA yazılımı arasında veri aktarımını gerçekleştirir. Bu mimari sayesinde Wi-Fi bağlantısı kesilse bile sistemin güvenlik algoritmaları çalışmaya devam eder; yalnızca uzaktan izleme özelliği devre dışı kalır. Ayrıca masaüstü SCADA uygulaması, Wi-Fi bağlantısından tamamen bağımsız ikinci bir iletişim yöntemi olarak doğrudan seri kablo bağlantısını da desteklemektedir. Böylece sistem hem masaüstü hem mobil cihazlar üzerinden kablosuz olarak kullanılabilirken, masaüstünde düşük gecikmeli kablolu haberleşme seçeneği de sunulmaktadır.
+
+Yüksek gerilim anahtarlama işlemleri GMT GLC-196R PLC tarafından gerçekleştirilmektedir. Bu PLC, gerçek fabrikalarda ve trafo merkezlerinde kullanılan endüstriyel otomasyon donanımlarıyla aynı sınıfta yer almakta olup, 230 V yük taşıyan röleleri anahtarlamaya yetkili tek bileşendir. Kontrol zinciri şu şekilde işler: Öncelikle ATMEGA gerekli değişikliği belirler, ardından MAX485 üzerinden Modbus komutu PLC'ye gönderilir. PLC komutu doğrular ve ilgili röleyi fiziksel olarak açıp kapatarak jeneratör veya yük bağlantısını gerçekleştirir. Mikrodenetleyicinin röleleri doğrudan sürmek yerine gerçek bir PLC kullanılması bilinçli bir tasarım tercihidir. Böylece yüksek güçlü anahtarlama işlemleri hobi seviyesindeki GPIO kontrolü yerine endüstriyel güvenlik standartlarına uygun şekilde gerçekleştirilir ve diğer elektronik bileşenler anahtarlama sırasında oluşabilecek geçici gerilimlerden korunur.
+
+Üretim tarafında GEN1, GEN2 ve benzeri geleneksel jeneratör simülasyon modülleri, dizel tipi kontrol edilebilir enerji üretimini temsil etmektedir. Her biri ayrı ayrı izlenebilmekte, kapasitesi belirlenebilmekte ve SCADA arayüzü üzerinden ana kaynak, döner yedek veya yedek güç kaynağı gibi roller atanabilmektedir. Güneş ve rüzgâr enerjisi modülleri de sisteme entegre edilmiştir; ancak bunlar doğrudan şebekeye bağlanmaz. Üretilen enerji önce batarya depolama ünitesine, ardından invertere aktarılır ve son olarak ana dağıtım sistemine senkronize edilir. Bu yapı, gerçek yenilenebilir enerji entegrasyonunu başarılı şekilde yansıtmaktadır. Ayrıca tüm yenilenebilir enerji modülleri sökülüp değiştirilebilir yapıda olduğundan sistem farklı deneylere kolayca uyarlanabilmektedir.
+
+Yük tarafında ise klasik direnç yükleri yerine LED tabanlı evlerden oluşan minyatür bir akıllı şehir modeli geliştirilmiştir. Böylece yük atma işlemi yalnızca sayısal veriler üzerinden değil, fiziksel olarak da gözlemlenebilmektedir. Talep üretimi aştığında sistem belirli yükleri devre dışı bırakır ve ilgili evlerin ışıkları söner. Böylece LOLE ve LOLF gibi güvenilirlik kavramları soyut hesaplamalar olmaktan çıkarak gerçek zamanlı olarak görselleştirilebilir hale gelir.
+
+Tüm sistemin arkasında çalışan özel bir arıza tespit katmanı bulunmaktadır. ATMEGA, yedi farklı hata kodu üretmektedir. Bunlar; aşırı akım, aşırı gerilim, jeneratör haberleşme hatası, bellek veya kalibrasyon hataları, hatalı sensör okumaları, kaynak gerilim kaybı ve yanlış gerilim algılaması gibi durumları kapsamaktadır. Yazılım tabanlı bu denetim, donanım seviyesindeki korumalarla desteklenmektedir. Örneğin sensör değeri 4,8 A değerini geçtiğinde aşırı akım algılanırken, sistemde bulunan 3 A sigortalar yazılım çalışmasa dahi fiziksel koruma sağlayarak aşırı akımdan kaynaklanabilecek hasarları önlemektedir. Böylece hızlı yazılım tabanlı koruma ile pasif donanım koruması birlikte çalışarak çok katmanlı bir güvenlik yapısı oluşturmaktadır.
+
+Bir kontrol döngüsü şu şekilde gerçekleşmektedir: ACS712 sensörleri her hatta akan akıma karşılık gelen analog gerilimleri sürekli üretir. ATMEGA bu verileri okuyarak toplam üretim ile toplam yükü gerçek zamanlı karşılaştırır. Talep üretimi aştığında yedek jeneratörleri devreye alır; bu da yeterli olmazsa yük atma işlemini gerçekleştirir ve tüm sensör verilerini hata eşikleri açısından sürekli kontrol eder. Karar verildikten sonra Modbus/RS-485 üzerinden CRC doğrulamalı bir komut PLC'ye gönderilir. PLC komutu doğrular ve ilgili röleyi fiziksel olarak çalıştırır. Böylece 230 V devresi açılır veya kapanır; bir jeneratör devreye girer ya da LED ev yüklerinden biri enerjisiz kalır. Aynı anda ATMEGA tüm durum ve sensör verilerini ESP8266 modülüne iletir; ESP8266 ise bu bilgileri kablosuz olarak veya masaüstünde doğrudan seri bağlantı üzerinden SCADA yazılımına aktarır. Böylece operatör; akım, güç, jeneratör durumu ve aktif hata kodlarını hem masaüstü hem de mobil uygulama üzerinden gerçek zamanlı olarak izleyebilir. Bu algıla–karar ver–komut gönder–uygula–raporla döngüsü sürekli çalıştığı için sistem, herhangi bir fiziksel yeniden yapılandırmaya ihtiyaç duymadan hem manuel operatör kontrolünü hem de tam otomatik güç dengeleme mantığını desteklemektedir.</p>
+
+                    <hr class="section-divider" />
+
+                    <h3 id="software" style="text-align:center; margin-top:2em;">YAZILIM SİSTEMİ</h3>
+
+                    <!-- A second image, fits the content width -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/S1.jpeg" alt="" />
+    <img src="/images/S2.jpeg" alt="" />
+    <img src="/images/S3.jpeg" alt="" />
+    <img src="/images/S4.jpeg" alt="" />
+    <img src="/images/S5.jpeg" alt="" />
+    <img src="/images/S6.jpeg" alt="" />
+    <img src="/images/S7.jpeg" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+                    <p>SCADA sistemi, donanımın üzerinde çalışan yazılım katmanı olup sistemin kontrol ve izleme merkezini oluşturmaktadır. Mevcut ticari platformları kullanan birçok laboratuvar projesinin aksine, bu proje tamamen ekip tarafından sıfırdan geliştirilmiştir. Masaüstü uygulaması C# ve WPF, mobil uygulaması ise .NET MAUI kullanılarak geliştirilmiş olup, yalnızca küçültülmüş bir mobil sürüm yerine iki farklı platform arasında ortak bir yazılım mimarisi benimsenmiştir. Yazılımın temel amacı; operatöre tek bir arayüz üzerinden gerçek zamanlı izleme, manuel ve otomatik kontrol ile güvenilirlik analizleri sunarak ticari bir SCADA sisteminin sağladığı işlevleri bu test düzeneğine özel olarak sağlamaktır.
+
+Yazılım ile fiziksel sistem arasındaki haberleşme, donanım tarafındaki çift iletişim mimarisine uygun olarak iki bağımsız kanal üzerinden gerçekleştirilmektedir. İlk yöntem, hem masaüstü hem de mobil uygulamalar tarafından kullanılabilen ESP8266 modülü üzerinden Wi-Fi haberleşmesidir. İkinci yöntem ise yalnızca masaüstü uygulamasında desteklenen doğrudan seri bağlantıdır. Bu bağlantı, laboratuvar testlerinde daha düşük gecikme süresi ve daha yüksek güvenilirlik sağlamak amacıyla yedek iletişim kanalı olarak kullanılmaktadır. Böylece operatör tek bir haberleşme yöntemine bağlı kalmaz; Wi-Fi bağlantısının yetersiz olduğu durumlarda masaüstü uygulaması doğrudan seri kablo ile sisteme bağlanabilir.
+
+Ana gösterge paneli (Dashboard), yazılımın operasyonel merkezidir ve operatörün sistemi yönetirken en sık kullandığı arayüzdür. Bu ekranda gerçek zamanlı akım ve güç değerleri, her jeneratöre ait canlı grafikler, toplam sistem akımı ve gücü, sistem gerilimi ile gerçekleşen tüm komut ve olayların kaydedildiği olay günlüğü görüntülenmektedir. Ayrıca operatör bu sayfa üzerinden sistemi Durdurma (Stop), Manuel Mod ve Otomatik Mod arasında geçiş yapabilir ve sensör kalibrasyonu işlemlerini gerçekleştirebilir. Gösterge paneli, ESP8266 veya seri bağlantı üzerinden ATMEGA'dan gelen gerçek zamanlı sensör verilerini doğrudan kullandığından, ekranda görülen tüm bilgiler fiziksel sistemde gerçekleşen olayların anlık yansımasıdır. Bir jeneratörde akım artışı meydana geldiğinde veya yük atma işlemi gerçekleştiğinde, bu değişiklik aynı kontrol döngüsü içerisinde gösterge paneline yansımaktadır.
+
+Jeneratör yönetimi, her jeneratörün (GEN1, GEN2 vb.) ayrı bir kart olarak görüntülendiği özel bir kontrol sayfası üzerinden gerçekleştirilmektedir. Bu kartlarda jeneratör tipi, akım, güç, kapasite, gerilim, nominal akım, çalışma durumu ve kullanılabilirlik bilgileri yer almakta; ayrıca doğrudan açma-kapama kontrolleri ile düzenleme seçenekleri sunulmaktadır. Aynı sayfa üzerinden jeneratörlere Ana Güç Kaynağı (Main Supply), Döner Yedek (Spinning Reserve) veya Yedek Güç Kaynağı (Backup) gibi görevler atanabilmektedir. Bu görevler, donanım bölümünde açıklanan ATMEGA tabanlı otomatik güç dengeleme algoritması tarafından doğrudan kullanılmaktadır. Güneş ve rüzgâr gibi yenilenebilir enerji kaynakları da kendilerine ait kart yapısıyla gösterilmekte olup, akım değerlerinin yanında güneş ışınımı veya rüzgâr hızı gibi üretimi etkileyen çevresel bilgiler de görüntülenmektedir.
+
+Sisteme erişim, kullanıcı giriş ekranı üzerinden sağlanmaktadır. Hem masaüstü hem de mobil uygulamalar, kullanıcı hesaplarını, sistem yapılandırmalarını ve simülasyon kayıtlarını yöneten yerel bir veritabanına bağlı bağımsız kimlik doğrulama mekanizmalarına sahiptir. Bu giriş sistemi yalnızca görsel bir özellik değildir. Sistem fiziksel olarak 230 V röleleri kontrol edebildiği için operatör yetkilendirmesi gerçek endüstriyel SCADA sistemlerinde olduğu gibi kritik bir güvenlik gereksinimidir. Yetkisiz kullanıcıların anahtarlama komutlarına erişmesi ciddi güvenlik riskleri oluşturabileceğinden, kimlik doğrulama sistemin ayrılmaz bir parçası olarak tasarlanmıştır.
+
+Canlı izleme ve kontrolün yanı sıra yazılımın en gelişmiş özelliklerinden biri de senaryo simülasyon modülüdür. Gerçek coğrafi veriler üzerine inşa edilen bu harita tabanlı simülasyon ortamı sayesinde kullanıcılar örnek olarak İstanbul haritası üzerinde jeneratörleri ve yükleri istedikleri noktalara yerleştirebilmekte, jeneratör kapasitelerini ve çalışma durumlarını belirleyebilmekte ve bu yapılandırma üzerinden kapsamlı bir güvenilirlik analizi gerçekleştirebilmektedir. Sonuç ekranında LOLE, LOLF, toplam yük ve talep değerleri hem grafiksel hem de tablo halinde sunulmaktadır. Böylece kullanıcı, fiziksel sistemi çalıştırmadan yalnızca oluşturduğu senaryoya göre elektrik şebekesinin güvenilirliğinin nasıl değişeceğini analiz edebilmektedir.
+
+Bu güvenilirlik analiz motoru, Ardışık Monte Carlo (Sequential Monte Carlo) simülasyon yöntemine dayanmaktadır ve projenin yalnızca görselleştirme değil gerçek mühendislik analizi gerçekleştiren en önemli bileşenlerinden biridir. Jeneratörler güvenilirlik seviyelerine göre A Sınıfı (Ana Güç Kaynağı), B Sınıfı (Döner Yedek) ve C Sınıfı (Yedek Destek) olarak sınıflandırılmaktadır. Her sınıf için arıza oranı (λ) ve onarım oranı (μ) tanımlanmakta, ardından binlerce olasılıksal sistem durumu simüle edilerek standart güvenilirlik indeksleri hesaplanmaktadır. Bunlar; LOLE (Loss of Load Expectation), LOLF (Loss of Load Frequency) ve LOEE (Loss of Energy Expectation) değerleridir. Örneğin beş jeneratörlü bir sistem için yapılan analizde yaklaşık 18 saat/yıl LOLE, 9 olay/yıl LOLF ve 233 kWh/yıl LOEE değerleri elde edilmiştir. Yazılım yalnızca bu sayısal sonuçları üretmekle kalmamakta, aynı zamanda bunları yorumlayarak güvenilirliği en fazla etkileyen faktörleri belirlemekte ve performansın artırılması amacıyla yedek güç eşiklerinin değiştirilmesi veya bir jeneratörün C Sınıfı yerine B Sınıfı olarak yeniden sınıflandırılması gibi öneriler sunmaktadır.
+
+Son olarak; canlı gösterge paneli verileri, jeneratör yapılandırmaları ve simülasyon sonuçlarının tamamı yazılım içerisinde bulunan otomatik PDF raporlama modülüne aktarılmaktadır. Bu modül; güvenilirlik tablolarını, jeneratör bilgilerini, eşik akım değerlerini, tüm simülasyon durumlarına ait istatistikleri ve LOLE, LOLF ile LOEE grafiklerini içeren düzenli ve profesyonel raporlar oluşturmaktadır. Böylece ham veriler yerine doğrudan kullanılabilir teknik dokümanlar elde edilmektedir. Sonuç olarak yazılım katmanı, donanım tarafında PLC ve ATMEGA'nın üstlendiği görevin yazılım karşılığını yerine getirmekte; karmaşık ve çok kaynaklı sistemi tek bir bütünleşik arayüz üzerinden izlenebilir, kontrol edilebilir ve analiz edilebilir hale getirmektedir. Bu arayüz ister fiziksel test düzeneğinin yanında çalışan masaüstü uygulaması, ister uzaktan erişim sağlayan mobil uygulama olsun, operatöre aynı kapsamlı kontrol ve izleme deneyimini sunmaktadır.</p>
+
+                    <!-- Download report link -->
+                    <p style="text-align:center; margin-top: 2em;">
+                        <a href="/assets/MTM REPORT.pdf" download>Daha Fazla Bilgi İçin Raporu İndirin</a>
+                    </p>
+
+                    <a id="end"></a>
+
+                    <!-- Optional: back button -->
+                    <ul class="actions special">
+                        <li><a href="/TR/ANA SAYFA.html" class="button">← Projelere Dön</a></li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Footer (copy your exact footer here) -->
+            <footer id="footer">
+                <!-- ...same footer as HOME.html... -->
+            </footer>
+
+            <div id="copyright">
+                <ul><li>&copy; Talal soufi Portfolio</li><li>Design: <a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank">METRO</a></li></ul>
+            </div>
+
+        </div>
+
+        <script src="/assets/js/jquery.min.js"></script>
+        <script src="/assets/js/jquery.scrollex.min.js"></script>
+        <script src="/assets/js/jquery.scrolly.min.js"></script>
+        <script src="/assets/js/browser.min.js"></script>
+        <script src="/assets/js/breakpoints.min.js"></script>
+        <script src="/assets/js/util.js"></script>
+        <script src="/assets/js/main.js"></script>
+        <div id="lightbox-overlay">
+  <button id="lb-close">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+    </svg>
+  </button>
+  <button class="lb-arrow" id="lb-prev">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <img id="lb-img" src="" alt="" />
+  <button class="lb-arrow" id="lb-next">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>>
+</div>
+        <script>
+document.querySelectorAll('.slideshow-wrap').forEach(wrap => {
+  const track = wrap.querySelector('.slideshow-track');
+  let imgs = Array.from(track.querySelectorAll('img'));
+  const firstClone = imgs[0].cloneNode(true);
+  track.appendChild(firstClone);
+
+  imgs = Array.from(track.querySelectorAll('img'));
+
+  let current = 0;
+  let timer = null;
+  const realCount = imgs.length - 1;
+
+  let isTransitioning = false;
+
+  function goTo(index, animate = true) {
+    current = index;
+    track.style.transition = animate ? 'transform 0.5s ease' : 'none';
+    track.style.transform = `translateX(-${current * 100}%)`;
+    if (animate) {
+      isTransitioning = true;
+      setTimeout(() => { isTransitioning = false; }, 500);
+    }
+  }
+
+  function startTimer() {
+    timer = setInterval(() => {
+      goTo(current + 1);
+    }, 5000);
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    startTimer();
+  }
+
+  track.addEventListener('transitionend', () => {
+    if (current === realCount) {
+      current = 0;
+      goTo(0, false);
+    }
+  });
+
+  goTo(0, false);
+  startTimer();
+
+  wrap.querySelector('.ss-prev').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isTransitioning) return;
+    if (current === 0) {
+      goTo(realCount, false);
+      requestAnimationFrame(() => requestAnimationFrame(() => goTo(realCount - 1)));
+    } else {
+      goTo(current - 1);
+    }
+    resetTimer();
+  });
+
+  wrap.querySelector('.ss-next').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isTransitioning) return;
+    goTo(current + 1);
+    resetTimer();
+  });
+
+  const overlay = document.getElementById('lightbox-overlay');
+  const lbImg = document.getElementById('lb-img');
+
+  wrap.addEventListener('click', () => {
+    lbImg.src = imgs[Math.min(current, realCount - 1)].src;
+    overlay.dataset.index = current;
+    overlay._imgs = imgs.slice(0, realCount);
+    overlay.classList.add('active');
+  });
+});
+
+const overlay = document.getElementById('lightbox-overlay');
+const lbImg = document.getElementById('lb-img');
+
+document.getElementById('lb-close').addEventListener('click', () => overlay.classList.remove('active'));
+overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
+
+document.getElementById('lb-prev').addEventListener('click', (e) => {
+  e.stopPropagation();
+  let i = (parseInt(overlay.dataset.index) - 1 + overlay._imgs.length) % overlay._imgs.length;
+  overlay.dataset.index = i;
+  lbImg.src = overlay._imgs[i].src;
+});
+
+document.getElementById('lb-next').addEventListener('click', (e) => {
+  e.stopPropagation();
+  let i = (parseInt(overlay.dataset.index) + 1) % overlay._imgs.length;
+  overlay.dataset.index = i;
+  lbImg.src = overlay._imgs[i].src;
+});
+</script>
+
+<script>
+(function(){
+  const sections = {
+    top: document.getElementById('top'),
+    hardware: document.getElementById('hardware'),
+    software: document.getElementById('software'),
+    end: document.getElementById('end')
+  };
+  const navLinks = document.querySelectorAll('.side-dash-nav a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.getElementById(this.getAttribute('href').slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function updateActive(){
+    let currentId = 'top';
+    const scrollPos = window.scrollY + window.innerHeight / 2;
+    Object.keys(sections).forEach(key => {
+      const el = sections[key];
+      if (el && el.offsetTop <= scrollPos) currentId = key;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateActive);
+  updateActive();
+})();
+
+(function(){
+  const langBtn = document.querySelector('.lang-switch');
+  const main = document.getElementById('main');
+
+  function updateLangBtn(){
+    if (!main || !langBtn) return;
+    const mainRect = main.getBoundingClientRect();
+    const btnRect = langBtn.getBoundingClientRect();
+    const mainTopY = mainRect.top + window.scrollY;
+
+    const btnCenterX = btnRect.left + (btnRect.width / 2);
+
+    const pastMainTop = (window.scrollY + 10) >= mainTopY;
+    const buffer = 10; // pixels of tolerance
+const overMainHorizontally = btnCenterX >= (mainRect.left - buffer) && btnCenterX <= (mainRect.right + buffer);
+
+    if (pastMainTop && overMainHorizontally) {
+      langBtn.classList.add('alt');
+    } else {
+      langBtn.classList.remove('alt');
+    }
+  }
+
+  window.addEventListener('scroll', updateLangBtn);
+  window.addEventListener('resize', updateLangBtn);
+  updateLangBtn();
+})();
+</script>
+
+    </body>
+</html>

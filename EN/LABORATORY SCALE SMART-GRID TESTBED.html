@@ -1,0 +1,509 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Project Name — TALAL SOUFI PORTFOLIO</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <link rel="stylesheet" href="/assets/css/main.css" />
+        <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+        <style>
+  .slideshow-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #111;
+}
+
+.slideshow-track {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.7s ease;
+  will-change: transform;
+}
+
+.slideshow-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+  .ss-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  font-size: 2rem;
+  cursor: pointer; padding: 0 0.8rem;
+  opacity: 0; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+  line-height: 1;
+}
+.ss-arrow:hover, .ss-arrow:focus-visible, .ss-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: translateY(-50%) scale(1.4);
+}
+.slideshow-wrap:hover .ss-arrow { opacity: 1; }
+.ss-prev { left: 6px; }
+.ss-next { right: 6px; }
+
+  #lightbox-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 9999;
+    justify-content: center; align-items: center;
+  }
+  #lightbox-overlay.active { display: flex; }
+  #lightbox-overlay img {
+    max-width: 90vw; max-height: 85vh; border-radius: 6px;
+  }
+  .lb-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer; padding: 0 1rem;
+  opacity: 0.85; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+}
+.lb-arrow:hover, .lb-arrow:focus-visible, .lb-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  opacity: 1;
+  transform: translateY(-50%) scale(1.4);
+}
+#lb-prev { left: 20px; transform-origin: left center; }
+#lb-next { right: 20px; transform-origin: right center; }
+#lb-close {
+  position: absolute; top: 15px; right: 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer;
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: color 0.3s, transform 0.3s;
+}
+#lb-close:hover, #lb-close:focus-visible, #lb-close:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: scale(1.2);
+}
+
+  .side-dash-nav {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 1000;
+}
+.side-dash-nav a {
+  display: block;
+  width: 18px;
+  height: 3px;
+  background: #555;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.side-dash-nav a:hover {
+  background: #2b77c2;
+}
+.side-dash-nav a.active {
+  width: 34px;
+  background: #2b77c2;
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid rgba(0,0,0,0.5);
+  margin: 3em 0;
+}
+
+.lang-switch {
+  position: fixed;
+  top: 10px;
+  left: 20px;
+  z-index: 1001;
+  font-weight: bold;
+  font-family: "Source Sans Pro", Helvetica, sans-serif;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  background: none;
+  border: none;
+  transition: color 0.3s ease;
+}
+.lang-switch:hover {
+  color: #4b6b8b;
+}
+
+.lang-switch.alt {
+  background-color: rgba(255, 255, 255, 0.875);
+  box-shadow: 0 0.125rem 0.75rem 0 rgba(30, 37, 45, 0.25);
+  color: #212931;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0px;
+}
+
+.lang-switch.alt:hover {
+  color: #4b6b8b;
+}
+</style>
+    </head>
+    <body class="is-preload">
+        <div id="wrapper">
+          <a id="top"></a>
+
+            <!-- Header -->
+            <header id="header">
+                <a href="/EN/HOME.html" class="logo">HOME</a>
+            </header>
+
+            <!-- Nav -->
+            <nav id="nav">
+                <ul class="links">
+                    <li><a href="/EN/HOME.html">HOME</a></li>
+                    <li><a href="/EN/ABOUT.html">ABOUT</a></li>
+                </ul>
+                <ul class="icons">
+                    <li><a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
+                    <li><a href="https://github.com/METRO-TL" target="_blank" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/talal-soufi-8213a02b4/" target="_blank" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </nav>
+
+            <!-- Side dash navigation -->
+            <nav class="side-dash-nav">
+                <a href="#top" aria-label="Top of page"></a>
+                <a href="#hardware" aria-label="Hardware section"></a>
+                <a href="#software" aria-label="Software section"></a>
+                <a href="#end" aria-label="End of page"></a>
+            </nav>
+
+            <a href="/TR/LABORATUVAR ÖLÇEĞİNDE AKILLI ŞEBEKE TEST DÜZENEĞİ.html" class="lang-switch">TR</a>
+
+            <!-- Main -->
+            <div id="main">
+                <section class="post">
+                    <header class="major">
+                        <h2>LABORATORY SCALE<br />
+									SMART-GRID TESTBED</h2>
+                        <p>This product will help in test and developme of smart grid technologies, in simple terms it simulates real power grids using built-in relays that simulate generators, sensors, renewable source modules, error code display etc..</p>
+                    </header>
+
+                    <h3 id="hardware" style="text-align:center; margin-top:2em;">HARDWARE SYSTEM</h3>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/Fourth.jpeg" alt="" />
+    <img src="/images/Fifth.jpeg" alt="" />
+    <img src="/images/Board.png" alt="" />
+    <img src="/images/Pcb.png" alt="" />
+    <img src="/images/Third.jpeg" alt="" />
+    <img src="/images/first.png" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+                    <p style="text-align:center;"><a href="/EN/3D DESIGNS AND PRINTING.html#city">Physical System Design</a></p>
+
+                    <p>The testbed is a self-contained, rail-mounted power system about the size of a large server rack — 1.5 m × 0.6 m × 0.5 m, weighing roughly 100 kg with all modules installed — built on a metal frame specifically so new generation units or relay modules can be added without redesigning the core system. It's essentially a physical "breadboard" for an entire power grid: real generators, real loads, real switching hardware, all scaled down to bench-top size but running on genuine 230V AC. The system is organized into four layers that mirror a real power grid: a generation layer (conventional emulated generators plus solar and wind), a sensing layer (current sensors on every generation path), a control/switching layer (the embedded brain plus an industrial PLC that actually flips relays), and a load layer in the form of a visual "smart city" model with LED house loads that physically dim or shut off during load shedding events.
+Power isn't run on a single voltage — the system operates across four separate voltage domains, each suited to a different job: 230V AC for the actual grid distribution being simulated, 24V DC for PLC logic and relay actuation, 8.4V DC for the embedded controllers and auxiliary systems, and 5V DC for sensors and low-level control electronics. This layered design exists for safety: high-power switching is physically isolated from the sensitive logic circuits by routing every switching decision through the 24V relay/PLC stage, so the microcontroller never touches mains voltage directly — it only ever talks to the PLC, which is rated industrial hardware built to handle that switching safely.
+On the sensing side, seven ACS712 Hall-effect current sensors are distributed across the system — one per generation unit, plus one on the inverter output. Each sensor measures the magnetic field generated by current flowing through it and outputs a proportional analog voltage, which the ATMEGA2560 reads through its analog inputs. This gives the system real-time visibility into how much current each generator is producing, what the inverter is delivering from the renewable/battery stage, and the total system load — and these readings are the raw input for nearly everything downstream, from the dashboard graphs to the automatic balancing logic to fault detection.
+The ATMEGA2560 is the central decision-making unit, running about 2,500 lines of custom firmware that reads all seven sensor channels, performs real-time power-balance calculations between generation and load, evaluates safety conditions, and coordinates communication with both the wireless module and the PLC. Critically, the ATMEGA makes decisions but never directly switches high-voltage hardware — that job is delegated entirely to the PLC, a deliberate safety choice that means a firmware bug can't accidentally mis-energize a 230V relay, since the ATMEGA only ever issues commands that the PLC then executes. Communication is split across three protocols depending on what's on the other end: serial TX/RX between the ATMEGA and the ESP8266 wireless module, Modbus over RS-485 (via a MAX485 transceiver) between the ATMEGA and the PLC, and a custom CRC check layered specifically onto that ATMEGA-PLC link so any corrupted command — say, from electrical noise near the relay switching — gets caught and rejected rather than executed.
+The ESP8266 itself has exactly one job: act as a dumb-but-reliable Wi-Fi bridge, ferrying data between the ATMEGA and the SCADA software without making any control decisions of its own. That separation matters because if the ESP8266 loses connection, the ATMEGA's core safety logic keeps running uninterrupted — only remote visibility is lost, not system safety. The desktop SCADA app also supports a second, independent path that bypasses Wi-Fi entirely: a direct serial cable connection, giving the system two ways to communicate — wireless for both desktop and mobile, and wired serial as a lower-latency fallback on desktop.
+The actual high-voltage switching is handled by a GMT GLC-196R PLC, industrial automation hardware of the same category used in real factories and substations, and it's the only component authorized to switch relays carrying 230V loads. The full chain of authority runs from the ATMEGA deciding what needs to change, to a Modbus command being sent over the MAX485 link, to the PLC receiving and executing that command, to a relay physically connecting or disconnecting a generator or load. Using a real PLC rather than having the microcontroller drive relays directly was a deliberate choice — it means high-power switching follows industrial safety standards rather than hobbyist-grade GPIO control, which matters both for realism and for protecting the rest of the electronics from switching transients.
+On the generation side, multiple conventional generator-emulation units (GEN1, GEN2, and so on) simulate dispatchable, diesel-style generation, each individually rated, monitored, and assignable to roles like main supply, spinning reserve, or backup through the SCADA interface. Solar and wind modules are also integrated, but they don't connect directly to the grid — power flows from the solar or wind source into a battery storage stage, then through an inverter, before finally synchronizing with the main distribution system, mirroring how real-world renewable integration works. All renewable modules are physically removable and interchangeable, so the rig can be reconfigured for different experiments without rewiring the whole system.
+On the load side, rather than abstract resistive loads, the team built a miniature physical city model with LED-based house loads — a choice that makes load shedding genuinely visible rather than abstract: when the system cuts power to specific loads because demand exceeds supply, houses visibly go dark, turning a reliability concept like LOLE or LOLF into something you can watch happen in real time.
+Backing all of this is a dedicated fault-detection layer running on the ATMEGA, with seven distinct error codes tied to specific failure modes: overcurrent detection, overvoltage detection, generator communication failure, memory or calibration errors, phantom or false sensor readings, voltage loss from a disconnected source, and false voltage readings. These are backed by concrete thresholds at the hardware level — overcurrent is flagged when sensor readings exceed 4.8A, while physical 3A-rated fuses provide a hardware backstop that trips regardless of what the firmware decides, so even a total software failure can't cause sustained overcurrent damage. It's a classic layered-safety pattern: software detection for fast, intelligent response, and passive hardware protection as the last line of defense.
+Put together, a single control cycle runs like this: the ACS712 sensors continuously output analog voltages proportional to current on each line; the ATMEGA reads all seven channels and compares total generation against total load demand in real time, activating backup generation if load exceeds supply, triggering load shedding if backup still isn't enough, and continuously checking every reading against the seven fault thresholds; once a decision is made, the ATMEGA sends a switching command over Modbus/RS-485 wrapped in a CRC check; the PLC receives and validates that command and physically actuates the relevant relay; the 230V circuit connects or disconnects — a generator comes online, an LED house goes dark; and simultaneously, the ATMEGA pushes status and sensor data to the ESP8266, which relays it wirelessly to the SCADA dashboard (or over direct serial cable on desktop), so the operator sees current, power, generator status, and any active error codes live on both desktop and mobile. This sense-decide-command-execute-report loop runs continuously, which is what allows the system to support both manual operator control and fully automatic power-balance logic without any physical reconfiguration.</p>
+
+                    <hr class="section-divider" />
+
+                    <h3 id="software" style="text-align:center; margin-top:2em;">SOFTWARE SYSTEM</h3>
+
+                    <!-- A second image, fits the content width -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/S1.jpeg" alt="" />
+    <img src="/images/S2.jpeg" alt="" />
+    <img src="/images/S3.jpeg" alt="" />
+    <img src="/images/S4.jpeg" alt="" />
+    <img src="/images/S5.jpeg" alt="" />
+    <img src="/images/S6.jpeg" alt="" />
+    <img src="/images/S7.jpeg" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+                    <p>The SCADA system is the software brain that sits on top of the hardware, and unlike most lab projects that rely on existing commercial platforms, this one was built entirely in-house from scratch — the desktop application in C# using WPF, and the mobile application in .NET MAUI, giving the team a unified codebase philosophy across two genuinely different platforms rather than just a scaled-down companion app. The software's core purpose is to give an operator real-time monitoring, manual and automatic control, and reliability analysis, all through one interface that mirrors what a real commercial SCADA system would offer, but built specifically for this testbed's hardware.
+Communication between the software and the physical system happens over two independent channels, matching the dual-path design on the hardware side: wirelessly through the ESP8266 module over Wi-Fi, which both the desktop and mobile apps can use, and via direct serial connection, which is supported only on the desktop version as a lower-latency, more reliable fallback for lab testing. This hybrid structure means the operator isn't locked into one communication method — if Wi-Fi is unreliable in a given lab session, the desktop app can simply be plugged in directly.
+The main dashboard is the operational heart of the software — the page an operator actually lives in during a session. It shows real-time current and power readings, live graphs per generator, total system current and power, system voltage, and an event log of system messages and commands as they happen. From here, the operator can also trigger the core system states: stop, manual mode, and auto mode, plus a calibration function for the sensors. Because the dashboard pulls directly from the ATMEGA's sensor stream relayed through ESP8266 or serial, what's shown on screen is a live mirror of what's physically happening on the rig — when a generator current spikes or a load gets shed, it shows up on the dashboard within the same control cycle.
+Generator management is handled through a dedicated control page, where each generator — GEN1, GEN2, and so on — appears as an individual card showing its type, current, power, capacity, voltage, rated current, status, and availability, along with direct on/off switches and an edit function. This is also where generators get assigned operational roles: main supply, spinning reserve, or backup, which directly feeds into the ATMEGA's automatic power-balancing logic described on the hardware side. Renewable sources like solar and wind get their own card layout too, showing irradiance or wind speed alongside current output, since their availability is conditional rather than constant the way a conventional generator's is.
+Access to the system is gated through a login page, with both desktop and mobile having their own independent authentication flow tied to a local database that manages user accounts, system configurations, and simulation records. This isn't just a cosmetic gate — because the system can physically switch 230V relays and control real hardware, having operator authentication matters in the same way it would on an actual industrial SCADA system, where uncontrolled access to switching commands would be a genuine safety issue.
+Beyond live control, the software includes a scenario simulation page that's arguably its most ambitious feature: an online, map-based simulation environment built on real geographic data, allowing the user to place generators and loads onto an actual map of a city — Istanbul, in the example used — assign generator capacities and online/offline states, and then run a full reliability simulation against that configuration. The results panel reports LOLE, LOLF, and total load and demand figures, with both tabular sample-by-sample data and graphical output, letting a user effectively ask "what happens to reliability if I configure the grid this way" without needing the physical hardware running at all.
+That reliability engine is built on Sequential Monte Carlo simulation, and it's where the project's software does real engineering work rather than just visualization. Generators are divided into reliability classes — Class A as primary supply, Class B as spinning reserve, Class C as reserve support — each with its own failure rate (λ) and repair rate (μ), and the simulation models thousands of probabilistic system states from these parameters to compute standard reliability indices: Loss of Load Expectation in hours per year, Loss of Load Frequency in events per year, and Loss of Energy Expectation in kilowatt-hours per year. A real output from the system, for example, calculated LOLE of about 18 hours per year, LOLF of 9 events per year, and LOEE of roughly 233 kWh per year for a five-generator configuration — and critically, the software doesn't just produce numbers, it interprets them, flagging in this case that load-shedding events were the dominant contributor to unreliability rather than generator failures, and surfacing concrete recommendations like adjusting reserve thresholds or reclassifying a generator from Class C to Class B to improve performance.
+Finally, all of this — live dashboard data, generator configurations, and simulation results — feeds into an automated PDF reporting module built into the software, which generates structured reports containing the reliability tables, generator information, threshold currents, occurrence statistics across all simulated system states, and the LOLE/LOLF/LOEE charts, formatted as a complete document rather than raw exported data. In effect, the software layer does for the project what the PLC and ATMEGA do for the hardware layer: it takes a complex, multi-source system and makes it observable, controllable, and analyzable from a single coherent interface, whether that interface is a desktop dashboard sitting next to the physical rig or a phone screen monitoring it remotely.</p>
+
+                    <!-- Download report link -->
+                    <p style="text-align:center; margin-top: 2em;">
+                        <a href="/assets/MTM REPORT.pdf" download>For More Details Download The Report</a>
+                    </p>
+
+                    <a id="end"></a>
+
+                    <!-- Optional: back button -->
+                    <ul class="actions special">
+                        <li><a href="/EN/HOME.html" class="button">← Back to Projects</a></li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Footer (copy your exact footer here) -->
+            <footer id="footer">
+                <!-- ...same footer as HOME.html... -->
+            </footer>
+
+            <div id="copyright">
+                <ul><li>&copy; Talal soufi Portfolio</li><li>Design: <a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank">METRO</a></li></ul>
+            </div>
+
+        </div>
+
+        <script src="/assets/js/jquery.min.js"></script>
+        <script src="/assets/js/jquery.scrollex.min.js"></script>
+        <script src="/assets/js/jquery.scrolly.min.js"></script>
+        <script src="/assets/js/browser.min.js"></script>
+        <script src="/assets/js/breakpoints.min.js"></script>
+        <script src="/assets/js/util.js"></script>
+        <script src="/assets/js/main.js"></script>
+        <div id="lightbox-overlay">
+  <button id="lb-close">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+    </svg>
+  </button>
+  <button class="lb-arrow" id="lb-prev">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <img id="lb-img" src="" alt="" />
+  <button class="lb-arrow" id="lb-next">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>>
+</div>
+        <script>
+document.querySelectorAll('.slideshow-wrap').forEach(wrap => {
+  const track = wrap.querySelector('.slideshow-track');
+  let imgs = Array.from(track.querySelectorAll('img'));
+  const firstClone = imgs[0].cloneNode(true);
+  track.appendChild(firstClone);
+
+  imgs = Array.from(track.querySelectorAll('img'));
+
+  let current = 0;
+  let timer = null;
+  const realCount = imgs.length - 1;
+
+  let isTransitioning = false;
+
+  function goTo(index, animate = true) {
+    current = index;
+    track.style.transition = animate ? 'transform 0.5s ease' : 'none';
+    track.style.transform = `translateX(-${current * 100}%)`;
+    if (animate) {
+      isTransitioning = true;
+      setTimeout(() => { isTransitioning = false; }, 500);
+    }
+  }
+
+  function startTimer() {
+    timer = setInterval(() => {
+      goTo(current + 1);
+    }, 5000);
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    startTimer();
+  }
+
+  track.addEventListener('transitionend', () => {
+    if (current === realCount) {
+      current = 0;
+      goTo(0, false);
+    }
+  });
+
+  goTo(0, false);
+  startTimer();
+
+  wrap.querySelector('.ss-prev').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isTransitioning) return;
+    if (current === 0) {
+      goTo(realCount, false);
+      requestAnimationFrame(() => requestAnimationFrame(() => goTo(realCount - 1)));
+    } else {
+      goTo(current - 1);
+    }
+    resetTimer();
+  });
+
+  wrap.querySelector('.ss-next').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isTransitioning) return;
+    goTo(current + 1);
+    resetTimer();
+  });
+
+  const overlay = document.getElementById('lightbox-overlay');
+  const lbImg = document.getElementById('lb-img');
+
+  wrap.addEventListener('click', () => {
+    lbImg.src = imgs[Math.min(current, realCount - 1)].src;
+    overlay.dataset.index = current;
+    overlay._imgs = imgs.slice(0, realCount);
+    overlay.classList.add('active');
+  });
+});
+
+const overlay = document.getElementById('lightbox-overlay');
+const lbImg = document.getElementById('lb-img');
+
+document.getElementById('lb-close').addEventListener('click', () => overlay.classList.remove('active'));
+overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
+
+document.getElementById('lb-prev').addEventListener('click', (e) => {
+  e.stopPropagation();
+  let i = (parseInt(overlay.dataset.index) - 1 + overlay._imgs.length) % overlay._imgs.length;
+  overlay.dataset.index = i;
+  lbImg.src = overlay._imgs[i].src;
+});
+
+document.getElementById('lb-next').addEventListener('click', (e) => {
+  e.stopPropagation();
+  let i = (parseInt(overlay.dataset.index) + 1) % overlay._imgs.length;
+  overlay.dataset.index = i;
+  lbImg.src = overlay._imgs[i].src;
+});
+</script>
+
+<script>
+(function(){
+  const sections = {
+    top: document.getElementById('top'),
+    hardware: document.getElementById('hardware'),
+    software: document.getElementById('software'),
+    end: document.getElementById('end')
+  };
+  const navLinks = document.querySelectorAll('.side-dash-nav a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.getElementById(this.getAttribute('href').slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function updateActive(){
+    let currentId = 'top';
+    const scrollPos = window.scrollY + window.innerHeight / 2;
+    Object.keys(sections).forEach(key => {
+      const el = sections[key];
+      if (el && el.offsetTop <= scrollPos) currentId = key;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateActive);
+  updateActive();
+})();
+
+(function(){
+  const langBtn = document.querySelector('.lang-switch');
+  const main = document.getElementById('main');
+
+  function updateLangBtn(){
+    if (!main || !langBtn) return;
+    const mainRect = main.getBoundingClientRect();
+    const btnRect = langBtn.getBoundingClientRect();
+    const mainTopY = mainRect.top + window.scrollY;
+
+    const btnCenterX = btnRect.left + (btnRect.width / 2);
+
+    const pastMainTop = (window.scrollY + 10) >= mainTopY;
+    const buffer = 10; // pixels of tolerance
+const overMainHorizontally = btnCenterX >= (mainRect.left - buffer) && btnCenterX <= (mainRect.right + buffer);
+
+    if (pastMainTop && overMainHorizontally) {
+      langBtn.classList.add('alt');
+    } else {
+      langBtn.classList.remove('alt');
+    }
+  }
+
+  window.addEventListener('scroll', updateLangBtn);
+  window.addEventListener('resize', updateLangBtn);
+  updateLangBtn();
+})();
+</script>
+
+    </body>
+</html>

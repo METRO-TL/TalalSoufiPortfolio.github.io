@@ -1,0 +1,670 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Project Name — TALAL SOUFI PORTFOLIO</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <link rel="stylesheet" href="/assets/css/main.css" />
+        <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+        <style>
+  .slideshow-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #111;
+}
+
+.slideshow-track {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.7s ease;
+  will-change: transform;
+}
+
+.slideshow-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+  .ss-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  font-size: 2rem;
+  cursor: pointer; padding: 0 0.8rem;
+  opacity: 0; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+  line-height: 1;
+}
+.ss-arrow:hover, .ss-arrow:focus-visible, .ss-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: translateY(-50%) scale(1.4);
+}
+.slideshow-wrap:hover .ss-arrow { opacity: 1; }
+.ss-prev { left: 6px; }
+.ss-next { right: 6px; }
+
+  #lightbox-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 9999;
+    justify-content: center; align-items: center;
+  }
+  #lightbox-overlay.active { display: flex; }
+  #lightbox-overlay img {
+    max-width: 90vw; max-height: 85vh; border-radius: 6px;
+  }
+  .lb-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer; padding: 0 1rem;
+  opacity: 0.85; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+}
+.lb-arrow:hover, .lb-arrow:focus-visible, .lb-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  opacity: 1;
+  transform: translateY(-50%) scale(1.4);
+}
+#lb-prev { left: 20px; transform-origin: left center; }
+#lb-next { right: 20px; transform-origin: right center; }
+#lb-close {
+  position: absolute; top: 15px; right: 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer;
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: color 0.3s, transform 0.3s;
+}
+#lb-close:hover, #lb-close:focus-visible, #lb-close:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: scale(1.2);
+}
+
+  .side-dash-nav {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 1000;
+}
+.side-dash-nav a {
+  display: block;
+  width: 18px;
+  height: 3px;
+  background: #555;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.side-dash-nav a:hover {
+  background: #2b77c2;
+}
+.side-dash-nav a.active {
+  width: 34px;
+  background: #2b77c2;
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid rgba(0,0,0,0.5);
+  margin: 3em 0;
+}
+
+.lang-switch {
+  position: fixed;
+  top: 10px;
+  left: 20px;
+  z-index: 1001;
+  font-weight: bold;
+  font-family: "Source Sans Pro", Helvetica, sans-serif;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  background: none;
+  border: none;
+  transition: color 0.3s ease;
+}
+.lang-switch:hover {
+  color: #4b6b8b;
+}
+
+.lang-switch.alt {
+  background-color: rgba(255, 255, 255, 0.875);
+  box-shadow: 0 0.125rem 0.75rem 0 rgba(30, 37, 45, 0.25);
+  color: #212931;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0px;
+}
+
+.lang-switch.alt:hover {
+  color: #4b6b8b;
+}
+</style>
+    </head>
+    <body class="is-preload">
+        <div id="wrapper">
+          <a id="top"></a>
+
+            <!-- Header -->
+            <header id="header">
+                <a href="/EN/HOME.html" class="logo">HOME</a>
+            </header>
+
+            <!-- Nav -->
+            <nav id="nav">
+                <ul class="links">
+                    <li><a href="/EN/HOME.html">HOME</a></li>
+                    <li><a href="/EN/ABOUT.html">ABOUT</a></li>
+                </ul>
+                <ul class="icons">
+                    <li><a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
+                    <li><a href="https://github.com/METRO-TL" target="_blank" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/talal-soufi-8213a02b4/" target="_blank" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </nav>
+
+            <!-- Side dash navigation -->
+            <nav class="side-dash-nav">
+                <a href="#top" aria-label="Top of page"></a>
+                <a href="#donut" aria-label="DONUT ANIMATION"></a>
+                <a href="#wall" aria-label="BRICK WALL TEXTURING"></a>
+                <a href="#couch" aria-label="INTERIOR DESIGN SCENE"></a>
+                <a href="#chair" aria-label="LIGHTING"></a>
+                <a href="#motor1" aria-label="STATOR DESIGN"></a>
+                <a href="#motor2" aria-label="ROTOR DESIGN"></a>
+                <a href="#windturbine" aria-label="WIND TURBINE"></a>
+                <a href="#city" aria-label="CITY SCENE"></a>
+                <a href="#end" aria-label="End of page"></a>
+            </nav>
+
+            <a href="/TR/3D TASARIM VE BASKI.html" class="lang-switch">TR</a>
+
+            <!-- Main -->
+            <div id="main">
+                <section class="post">
+                    <header class="major">
+                        <h1>3D DESIGNS/PRINTING</h1>
+
+                        <p>Graphics and 3D were always so interesting to me, and I've always been fascinated by the process of creating realistic 3D models and animations. Which is why I decided to start to explore and create my own 3D projects, which led to the 3D printing and design were i made my first client.</p>
+
+                        <hr class="section-divider" />
+
+                        <h3 id="donut" style="text-align:center; margin-top:2em;">DONUT ANIMATION</h3>
+
+                        <p>The first ever project i did in Blender is an animation and texturing donut project, although it was simple, it taught me a lot about 3D modeling and texturing.</p>
+                    </header>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/A2.png" alt="" />
+    <img src="/images/A5.png" alt="" />
+    <img src="/images/A6.png" alt="" />
+    <img src="/images/A7.png" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+<hr class="section-divider" />
+
+                    <h3 id="wall" style="text-align:center; margin-top:2em;">BRICK WALL TEXTURING</h3>
+
+                    <p>Texturing in Blender is one of the most challenging aspects of 3D modeling, but also one of the most rewarding. It involves applying materials and textures to 3D models to make them look more realistic. In this project I had to texture a sample of a brick wall, which looks easy but applying geometric nodes and shader setups can be quite complex.</p>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/A3.jpg" alt="" />
+    <img src="/images/A8.png" alt="" />
+    <img src="/images/A9.png" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+<hr class="section-divider" />
+
+                    <h3 id="couch" style="text-align:center; margin-top:2em;">INTERIOR DESIGN SCENE</h3>
+
+                    <p>After learning the basics of texturing, I moved on to more advanced techniques, such as using procedural textures and implementing custom shaders. So i decided to create a more complex scene with multiple textured objects, and more complex vertices.</p>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/A1.jpg" alt="" />
+    <img src="/images/A10.png" alt="" />
+    <img src="/images/A11.png" alt="" />
+    <img src="/images/A12.png" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+<hr class="section-divider" />
+
+                    <h3 id="chair" style="text-align:center; margin-top:2em;">LIGHTING</h3>
+
+                    <p>Learning how to texture is one thing, but mastering the art of lighting in 3D environments is another challenge altogether. Because proper lighting can make or break a 3D scene, making it essential to understand the principles of light behavior and how to simulate it effectively in Blender. In this chair model, I learned how to set up different light sources and adjust their properties to create a realistic atmosphere.</p>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/A4.jpg" alt="" />
+    <img src="/images/A13.png" alt="" />
+    <img src="/images/A14.png" alt="" />
+    <img src="/images/A15.png" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+<hr class="section-divider" />
+
+                    <h3 id="motor1" style="text-align:center; margin-top:2em;">STATOR DESIGN</h3>
+
+                    <p>My first attempt at 3D printing was to create a simple stator design for a small DC motor. I used Blender to model the stator and then sliced it using Cura for 3D printing.</p>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/A22.png" alt="" />
+    <img src="/images/A23.png" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+<hr class="section-divider" />
+
+                    <h3 id="motor2" style="text-align:center; margin-top:2em;">DC MOTOR DESIGN</h3>
+
+                    <p>After designing the stator and seeing it work, i decided to make it a little harder and make a complete motor design. Where we can only insert a rotor and the base design will take care of the rest, the design was a success and have been used in several projects.</p>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/A24.png" alt="" />
+    <img src="/images/A25.png" alt="" />
+    <img src="/images/A26.png" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+<hr class="section-divider" />
+
+                    <h3 id="windturbine" style="text-align:center; margin-top:2em;">WIND TURBINE</h3>
+
+                    <p>This simple wind turbine model was designed for a small 3.3V motor to simulate wind power generation.</p>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/A16.png" alt="" />
+    <img src="/images/A17.png" alt="" />
+    <img src="/images/A18.jpeg" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+<hr class="section-divider" />
+
+                    <h3 id="city" style="text-align:center; margin-top:2em;">TESTBED PHYSICAL DESIGN</h3>
+
+                    <p>We needed to design a physical system for our project <a href="/EN/LABORATORY SCALE SMART-GRID TESTBED.html">Laboratory Scale Smart-Grid Testbed</a>, so I started my designing process with measuring the dimensions needed and started with the buidings, the look i was looking for was minimal and modern so i didnt put much detail into the building. For the surface mount or i designed it using AutoCAD since it's not a regular 3 printing module we used a CNC machine for cutting. The base structure was created out of wood since we wanted something strong yet cheap enough for us.</p>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/A19.png" alt="" />
+    <img src="/images/A20.png" alt="" />
+    <img src="/images/A21.jpeg" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+                    <hr class="section-divider" />
+
+                    <p>After all I've learned alot from those projects and I will continue to learn and improve my skills in 3D modeling, texturing, lighting, and animation. I am excited to see where my passion for 3D design will take me in the future.</p>
+
+                    <a id="end"></a>
+
+                    <!-- Optional: back button -->
+                    <ul class="actions special">
+                        <li><a href="/EN/HOME.html" class="button">← Back to Projects</a></li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Footer (copy your exact footer here) -->
+            <footer id="footer">
+                <!-- ...same footer as HOME.html... -->
+            </footer>
+
+            <div id="copyright">
+                <ul><li>&copy; Talal soufi Portfolio</li><li>Design: <a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank">METRO</a></li></ul>
+            </div>
+
+        </div>
+
+        <script src="/assets/js/jquery.min.js"></script>
+        <script src="/assets/js/jquery.scrollex.min.js"></script>
+        <script src="/assets/js/jquery.scrolly.min.js"></script>
+        <script src="/assets/js/browser.min.js"></script>
+        <script src="/assets/js/breakpoints.min.js"></script>
+        <script src="/assets/js/util.js"></script>
+        <script src="/assets/js/main.js"></script>
+        <div id="lightbox-overlay">
+  <button id="lb-close">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+    </svg>
+  </button>
+  <button class="lb-arrow" id="lb-prev">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <img id="lb-img" src="" alt="" />
+  <button class="lb-arrow" id="lb-next">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+
+        <script>
+document.querySelectorAll('.slideshow-wrap').forEach(wrap => {
+  const track = wrap.querySelector('.slideshow-track');
+  let imgs = Array.from(track.querySelectorAll('img'));
+  const firstClone = imgs[0].cloneNode(true);
+  track.appendChild(firstClone);
+
+  imgs = Array.from(track.querySelectorAll('img'));
+
+  let current = 0;
+  let timer = null;
+  const realCount = imgs.length - 1;
+
+  let isTransitioning = false;
+
+  function goTo(index, animate = true) {
+    current = index;
+    track.style.transition = animate ? 'transform 0.5s ease' : 'none';
+    track.style.transform = `translateX(-${current * 100}%)`;
+    if (animate) {
+      isTransitioning = true;
+      setTimeout(() => { isTransitioning = false; }, 500);
+    }
+  }
+
+  function startTimer() {
+    timer = setInterval(() => {
+      goTo(current + 1);
+    }, 5000);
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    startTimer();
+  }
+
+  track.addEventListener('transitionend', () => {
+    if (current === realCount) {
+      current = 0;
+      goTo(0, false);
+    }
+  });
+
+  goTo(0, false);
+  startTimer();
+
+  wrap.querySelector('.ss-prev').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isTransitioning) return;
+    if (current === 0) {
+      goTo(realCount, false);
+      requestAnimationFrame(() => requestAnimationFrame(() => goTo(realCount - 1)));
+    } else {
+      goTo(current - 1);
+    }
+    resetTimer();
+  });
+
+  wrap.querySelector('.ss-next').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isTransitioning) return;
+    goTo(current + 1);
+    resetTimer();
+  });
+
+  const overlay = document.getElementById('lightbox-overlay');
+  const lbImg = document.getElementById('lb-img');
+
+  wrap.addEventListener('click', () => {
+    lbImg.src = imgs[Math.min(current, realCount - 1)].src;
+    overlay.dataset.index = current;
+    overlay._imgs = imgs.slice(0, realCount);
+    overlay.classList.add('active');
+  });
+});
+
+const overlay = document.getElementById('lightbox-overlay');
+const lbImg = document.getElementById('lb-img');
+
+document.getElementById('lb-close').addEventListener('click', () => overlay.classList.remove('active'));
+overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
+
+document.getElementById('lb-prev').addEventListener('click', (e) => {
+  e.stopPropagation();
+  let i = (parseInt(overlay.dataset.index) - 1 + overlay._imgs.length) % overlay._imgs.length;
+  overlay.dataset.index = i;
+  lbImg.src = overlay._imgs[i].src;
+});
+
+document.getElementById('lb-next').addEventListener('click', (e) => {
+  e.stopPropagation();
+  let i = (parseInt(overlay.dataset.index) + 1) % overlay._imgs.length;
+  overlay.dataset.index = i;
+  lbImg.src = overlay._imgs[i].src;
+});
+</script>
+
+<script>
+(function(){
+  const sections = {
+    top: document.getElementById('top'),
+    donut: document.getElementById('donut'),
+    wall: document.getElementById('wall'),
+    couch: document.getElementById('couch'),
+    chair: document.getElementById('chair'),
+    motor1: document.getElementById('motor1'),
+    motor2: document.getElementById('motor2'),
+    windturbine: document.getElementById('windturbine'),
+    city: document.getElementById('city'),
+    end: document.getElementById('end')
+  };
+  const navLinks = document.querySelectorAll('.side-dash-nav a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.getElementById(this.getAttribute('href').slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function updateActive(){
+    const keys = Object.keys(sections).filter(key => sections[key]);
+    let currentId = keys[0];
+
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2);
+
+    if (atBottom) {
+      currentId = keys[keys.length - 1];
+    } else {
+      const scrollPos = window.scrollY + window.innerHeight / 2;
+      keys.forEach(key => {
+        if (sections[key].offsetTop <= scrollPos) currentId = key;
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateActive);
+  updateActive();
+})();
+
+(function(){
+  const langBtn = document.querySelector('.lang-switch');
+  const main = document.getElementById('main');
+
+  function updateLangBtn(){
+    if (!main || !langBtn) return;
+    const mainRect = main.getBoundingClientRect();
+    const btnRect = langBtn.getBoundingClientRect();
+    const mainTopY = mainRect.top + window.scrollY;
+
+    const btnCenterX = btnRect.left + (btnRect.width / 2);
+
+    const pastMainTop = (window.scrollY + 10) >= mainTopY;
+    const buffer = 10; // pixels of tolerance
+const overMainHorizontally = btnCenterX >= (mainRect.left - buffer) && btnCenterX <= (mainRect.right + buffer);
+
+    if (pastMainTop && overMainHorizontally) {
+      langBtn.classList.add('alt');
+    } else {
+      langBtn.classList.remove('alt');
+    }
+  }
+
+  window.addEventListener('scroll', updateLangBtn);
+  window.addEventListener('resize', updateLangBtn);
+  updateLangBtn();
+})();
+</script>
+
+    </body>
+</html>

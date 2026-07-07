@@ -1,0 +1,474 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Project Name — TALAL SOUFI PORTFOLIO</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <link rel="stylesheet" href="/assets/css/main.css" />
+        <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+        <style>
+  .slideshow-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #111;
+}
+
+.slideshow-track {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.7s ease;
+  will-change: transform;
+}
+
+.slideshow-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+  .ss-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  font-size: 2rem;
+  cursor: pointer; padding: 0 0.8rem;
+  opacity: 0; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+  line-height: 1;
+}
+.ss-arrow:hover, .ss-arrow:focus-visible, .ss-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: translateY(-50%) scale(1.4);
+}
+.slideshow-wrap:hover .ss-arrow { opacity: 1; }
+.ss-prev { left: 6px; }
+.ss-next { right: 6px; }
+
+  #lightbox-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 9999;
+    justify-content: center; align-items: center;
+  }
+  #lightbox-overlay.active { display: flex; }
+  #lightbox-overlay img {
+    max-width: 90vw; max-height: 85vh; border-radius: 6px;
+  }
+  .lb-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer; padding: 0 1rem;
+  opacity: 0.85; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+}
+.lb-arrow:hover, .lb-arrow:focus-visible, .lb-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  opacity: 1;
+  transform: translateY(-50%) scale(1.4);
+}
+#lb-prev { left: 20px; transform-origin: left center; }
+#lb-next { right: 20px; transform-origin: right center; }
+#lb-close {
+  position: absolute; top: 15px; right: 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer;
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: color 0.3s, transform 0.3s;
+}
+#lb-close:hover, #lb-close:focus-visible, #lb-close:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: scale(1.2);
+}
+
+  .side-dash-nav {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 1000;
+}
+.side-dash-nav a {
+  display: block;
+  width: 18px;
+  height: 3px;
+  background: #555;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.side-dash-nav a:hover {
+  background: #2b77c2;
+}
+.side-dash-nav a.active {
+  width: 34px;
+  background: #2b77c2;
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid rgba(0,0,0,0.5);
+  margin: 3em 0;
+}
+
+.lang-switch {
+  position: fixed;
+  top: 10px;
+  left: 20px;
+  z-index: 1001;
+  font-weight: bold;
+  font-family: "Source Sans Pro", Helvetica, sans-serif;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  background: none;
+  border: none;
+  transition: color 0.3s ease;
+}
+.lang-switch:hover {
+  color: #4b6b8b;
+}
+
+.lang-switch.alt {
+  background-color: rgba(255, 255, 255, 0.875);
+  box-shadow: 0 0.125rem 0.75rem 0 rgba(30, 37, 45, 0.25);
+  color: #212931;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0px;
+}
+
+.lang-switch.alt:hover {
+  color: #4b6b8b;
+}
+</style>
+    </head>
+    <body class="is-preload">
+        <div id="wrapper">
+          <a id="top"></a>
+
+            <!-- Header -->
+            <header id="header">
+                <a href="/TR/ANA SAYFA.html" class="logo">ANA SAYFA</a>
+            </header>
+
+            <!-- Nav -->
+            <nav id="nav">
+                <ul class="links">
+                    <li><a href="/TR/ANA SAYFA.html">ANA SAYFA</a></li>
+                    <li><a href="/TR/HAKKINDA.html">HAKKINDA</a></li>
+                </ul>
+                <ul class="icons">
+                    <li><a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
+                    <li><a href="https://github.com/METRO-TL" target="_blank" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/talal-soufi-8213a02b4/" target="_blank" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </nav>
+
+                      <!-- Side dash navigation -->
+            <nav class="side-dash-nav">
+                <a href="#top" aria-label="Top of page"></a>
+                <a href="#end" aria-label="End of page"></a>
+            </nav>
+
+            <a href="/EN/DUAL OUTPUT HYBRID GENERATOR.html" class="lang-switch">EN</a>
+
+            <!-- Main -->
+            <div id="main">
+                <section class="post">
+                    <header class="major">
+                        <h1>ÇİFT ÇIKIŞLI HİBRİT JENERATÖR</h1>
+                        <p>Elektrik Makineleri dersi kapsamında, çift DC çıkışına sahip bu taşınabilir hibrit jeneratörü tasarlayıp ürettim. Üzerinde çalışması oldukça keyifli bir projeydi!</p>
+                    </header>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/B1.jpeg" alt="" />
+    <img src="/images/B2.jpeg" alt="" />
+    <img src="/images/B3.jpeg" alt="" />
+    <img src="/images/B4.jpeg" alt="" />
+    <img src="/images/B5.jpeg" alt="" />
+    <img src="/images/B6.jpeg" alt="" />
+    <img src="/images/B7.jpeg" alt="" />
+    <img src="/images/B8.jpeg" alt="" />
+    <img src="/images/B9.jpeg" alt="" />
+    <img src="/images/B10.jpeg" alt="" />
+    <img src="/images/B11.jpeg" alt="" />
+    <img src="/images/B12.jpeg" alt="" />
+    <img src="/images/B13.jpeg" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+                    <p>Bu jeneratör, emaye kaplı bakır tel ve mıknatıslar kullanılarak sıfırdan üretildi. Stator çekirdeği, her biri 380 sarımdan oluşan 8 bobine sahiptir ve kullanılan telin kalınlığı 0.4 mm'dir. Bobin bağlantı düzeni 2S ve 4P şeklinde tasarlanmıştır. Ayrıca, her biri 20 mm × 10 mm × 5 mm boyutlarında olan toplam 32 adet N52 mıknatıs kullanıldı. Bu mıknatıslar, her birinde 16 mıknatıs bulunan iki rotor diski üzerine yerleştirildi ve sonuç olarak ihtiyaçlarımız için fazlasıyla yeterli olan 48V AC ve 2A çıkış elde edildi. El kranklı jeneratörde, 57 dişli tahrik dişlisi ile 12 dişli tahrik edilen dişlinin birbirine geçtiği düz dişli (spur gear) aktarım sistemi kullanılmaktadır. Büyük dişli küçük dişliyi döndürdüğü için dönme hızı yaklaşık 57:12, yani 4.75:1 oranında artırılmaktadır. Bu da, 57 dişli çarkın her tam dönüşünde 12 dişli çarkın yaklaşık 4.75 tur attığı anlamına gelir. Bu hız artışı, jeneratör rotorunun el krankından çok daha hızlı dönmesini sağlayarak elektrik üretimini artırırken, kullanıcının gerekli giriş torkunu sağlamasını gerektirir.</p>
+
+                    <p>Hedefimiz DC çıkışı elde etmekti. Bunu, tam dalga doğrultucu devresi kullanarak gerçekleştirdik. Doğrultulan gerilim önce bir voltaj regülatöründen geçirilerek 3S 2P lityum batarya paketini şarj etmekte, ardından DC-DC dönüştürücüler aracılığıyla istediğimiz nihai çıkışlar olan 5V/3A (USB) ve 12V/5A elde edilmektedir.</p>
+
+                    <p>Verimliliği artırmak ve sistemi daha çevre dostu hale getirmek amacıyla güneş panelleri de eklemeye karar verdim. Toplamda 4 adet panel (her biri 6V/0.5A) kullandım. Paneller, ikişerli seri bağlanıp bu iki seri kol paralel bağlanacak şekilde düzenlendi ve toplamda 12V, 1A çıkış sağlayarak bataryanın şarj edilmesine katkıda bulundu. Böylece bu jeneratör hem mekanik hem de güneş enerjisiyle çalışan hibrit bir sisteme dönüştü; artık ister el gücüyle ister güneş enerjisiyle çalıştırılabiliyor!</p>
+
+                    <p style="text-align:center;"><a href="https://www.printables.com/model/658157-hand-crank-generator" target="_blank">Jeneratör tasarımı için teşekkürler: Tom Stanton.</a></p>
+
+                    <hr class="section-divider" />
+
+                    <p style="text-align:center;">Genel olarak bu proje benim için oldukça değerli bir öğrenme deneyimi oldu ve ekip olarak ortaya çıkardığımız sonuçtan gurur duyuyorum.</p>
+
+
+                    <!-- Optional: back button -->
+                    <ul class="actions special">
+                        <li><a href="/TR/ANA SAYFA.html" class="button">← Projelere Dön</a></li>
+                    </ul>
+                </section>
+            </div>
+
+            <a id="end"></a>
+
+            <!-- Footer (copy your exact footer here) -->
+            <footer id="footer">
+                <!-- ...same footer as HOME.html... -->
+            </footer>
+
+            <div id="copyright">
+                <ul><li>&copy; Talal soufi Portfolio</li><li>Design: <a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank">METRO</a></li></ul>
+            </div>
+
+        </div>
+
+        <script src="/assets/js/jquery.min.js"></script>
+        <script src="/assets/js/jquery.scrollex.min.js"></script>
+        <script src="/assets/js/jquery.scrolly.min.js"></script>
+        <script src="/assets/js/browser.min.js"></script>
+        <script src="/assets/js/breakpoints.min.js"></script>
+        <script src="/assets/js/util.js"></script>
+        <script src="/assets/js/main.js"></script>
+        <div id="lightbox-overlay">
+  <button id="lb-close">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+    </svg>
+  </button>
+  <button class="lb-arrow" id="lb-prev">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <img id="lb-img" src="" alt="" />
+  <button class="lb-arrow" id="lb-next">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>>
+</div>
+        <script>
+document.querySelectorAll('.slideshow-wrap').forEach(wrap => {
+  const track = wrap.querySelector('.slideshow-track');
+  let imgs = Array.from(track.querySelectorAll('img'));
+  const firstClone = imgs[0].cloneNode(true);
+  track.appendChild(firstClone);
+
+  imgs = Array.from(track.querySelectorAll('img'));
+
+  let current = 0;
+  let timer = null;
+  const realCount = imgs.length - 1;
+
+  let isTransitioning = false;
+
+  function goTo(index, animate = true) {
+    current = index;
+    track.style.transition = animate ? 'transform 0.5s ease' : 'none';
+    track.style.transform = `translateX(-${current * 100}%)`;
+    if (animate) {
+      isTransitioning = true;
+      setTimeout(() => { isTransitioning = false; }, 500);
+    }
+  }
+
+  function startTimer() {
+    timer = setInterval(() => {
+      goTo(current + 1);
+    }, 5000);
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    startTimer();
+  }
+
+  track.addEventListener('transitionend', () => {
+    if (current === realCount) {
+      current = 0;
+      goTo(0, false);
+    }
+  });
+
+  goTo(0, false);
+  startTimer();
+
+  wrap.querySelector('.ss-prev').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isTransitioning) return;
+    if (current === 0) {
+      goTo(realCount, false);
+      requestAnimationFrame(() => requestAnimationFrame(() => goTo(realCount - 1)));
+    } else {
+      goTo(current - 1);
+    }
+    resetTimer();
+  });
+
+  wrap.querySelector('.ss-next').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isTransitioning) return;
+    goTo(current + 1);
+    resetTimer();
+  });
+2
+  const overlay = document.getElementById('lightbox-overlay');
+  const lbImg = document.getElementById('lb-img');
+
+  wrap.addEventListener('click', () => {
+    lbImg.src = imgs[Math.min(current, realCount - 1)].src;
+    overlay.dataset.index = current;
+    overlay._imgs = imgs.slice(0, realCount);
+    overlay.classList.add('active');
+  });
+});
+
+const overlay = document.getElementById('lightbox-overlay');
+const lbImg = document.getElementById('lb-img');
+
+document.getElementById('lb-close').addEventListener('click', () => overlay.classList.remove('active'));
+overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
+
+document.getElementById('lb-prev').addEventListener('click', (e) => {
+  e.stopPropagation();
+  let i = (parseInt(overlay.dataset.index) - 1 + overlay._imgs.length) % overlay._imgs.length;
+  overlay.dataset.index = i;
+  lbImg.src = overlay._imgs[i].src;
+});
+
+document.getElementById('lb-next').addEventListener('click', (e) => {
+  e.stopPropagation();
+  let i = (parseInt(overlay.dataset.index) + 1) % overlay._imgs.length;
+  overlay.dataset.index = i;
+  lbImg.src = overlay._imgs[i].src;
+});
+</script>
+
+<script>
+(function(){
+  const sections = {
+    top: document.getElementById('top'),
+    end: document.getElementById('end')
+  };
+  const navLinks = document.querySelectorAll('.side-dash-nav a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.getElementById(this.getAttribute('href').slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function updateActive(){
+    const keys = Object.keys(sections).filter(key => sections[key]);
+    let currentId = keys[0];
+
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2);
+
+    if (atBottom) {
+      currentId = keys[keys.length - 1];
+    } else {
+      const scrollPos = window.scrollY + window.innerHeight / 2;
+      keys.forEach(key => {
+        if (sections[key].offsetTop <= scrollPos) currentId = key;
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateActive);
+  updateActive();
+})();
+
+(function(){
+  const langBtn = document.querySelector('.lang-switch');
+  const main = document.getElementById('main');
+
+  function updateLangBtn(){
+    if (!main || !langBtn) return;
+    const mainRect = main.getBoundingClientRect();
+    const btnRect = langBtn.getBoundingClientRect();
+    const mainTopY = mainRect.top + window.scrollY;
+
+    const btnCenterX = btnRect.left + (btnRect.width / 2);
+
+    const pastMainTop = (window.scrollY + 10) >= mainTopY;
+    const buffer = 10; // pixels of tolerance
+const overMainHorizontally = btnCenterX >= (mainRect.left - buffer) && btnCenterX <= (mainRect.right + buffer);
+
+    if (pastMainTop && overMainHorizontally) {
+      langBtn.classList.add('alt');
+    } else {
+      langBtn.classList.remove('alt');
+    }
+  }
+
+  window.addEventListener('scroll', updateLangBtn);
+  window.addEventListener('resize', updateLangBtn);
+  updateLangBtn();
+})();
+</script>
+
+    </body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Project Name — TALAL SOUFI PORTFOLIO</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <link rel="stylesheet" href="/assets/css/main.css" />
+        <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+        <style>
+  .slideshow-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: pointer;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #111;
+}
+
+.slideshow-track {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.7s ease;
+  will-change: transform;
+}
+
+.slideshow-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+  .ss-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  font-size: 2rem;
+  cursor: pointer; padding: 0 0.8rem;
+  opacity: 0; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+  line-height: 1;
+}
+.ss-arrow:hover, .ss-arrow:focus-visible, .ss-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: translateY(-50%) scale(1.4);
+}
+.slideshow-wrap:hover .ss-arrow { opacity: 1; }
+.ss-prev { left: 6px; }
+.ss-next { right: 6px; }
+
+  #lightbox-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 9999;
+    justify-content: center; align-items: center;
+  }
+  #lightbox-overlay.active { display: flex; }
+  #lightbox-overlay img {
+    max-width: 90vw; max-height: 85vh; border-radius: 6px;
+  }
+  .lb-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: none !important;
+  color: #fff;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer; padding: 0 1rem;
+  opacity: 0.85; transition: opacity 0.3s, color 0.3s, transform 0.3s;
+}
+.lb-arrow:hover, .lb-arrow:focus-visible, .lb-arrow:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  opacity: 1;
+  transform: translateY(-50%) scale(1.4);
+}
+#lb-prev { left: 20px; transform-origin: left center; }
+#lb-next { right: 20px; transform-origin: right center; }
+#lb-close {
+  position: absolute; top: 15px; right: 20px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer;
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: color 0.3s, transform 0.3s;
+}
+#lb-close:hover, #lb-close:focus-visible, #lb-close:active {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #2b77c2 !important;
+  transform: scale(1.2);
+}
+
+  .side-dash-nav {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 1000;
+}
+.side-dash-nav a {
+  display: block;
+  width: 18px;
+  height: 3px;
+  background: #555;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.side-dash-nav a:hover {
+  background: #2b77c2;
+}
+.side-dash-nav a.active {
+  width: 34px;
+  background: #2b77c2;
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid rgba(0,0,0,0.5);
+  margin: 3em 0;
+}
+
+.lang-switch {
+  position: fixed;
+  top: 10px;
+  left: 20px;
+  z-index: 1001;
+  font-weight: bold;
+  font-family: "Source Sans Pro", Helvetica, sans-serif;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  background: none;
+  border: none;
+  transition: color 0.3s ease;
+}
+.lang-switch:hover {
+  color: #4b6b8b;
+}
+
+.lang-switch.alt {
+  background-color: rgba(255, 255, 255, 0.875);
+  box-shadow: 0 0.125rem 0.75rem 0 rgba(30, 37, 45, 0.25);
+  color: #212931;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0px;
+}
+
+.lang-switch.alt:hover {
+  color: #4b6b8b;
+}
+</style>
+    </head>
+    <body class="is-preload">
+        <div id="wrapper">
+          <a id="top"></a>
+
+            <!-- Header -->
+            <header id="header">
+                <a href="/EN/HOME.html" class="logo">HOME</a>
+            </header>
+
+            <!-- Nav -->
+            <nav id="nav">
+                <ul class="links">
+                    <li><a href="/EN/HOME.html">HOME</a></li>
+                    <li><a href="/EN/ABOUT.html">ABOUT</a></li>
+                </ul>
+                <ul class="icons">
+                    <li><a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
+                    <li><a href="https://github.com/METRO-TL" target="_blank" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/talal-soufi-8213a02b4/" target="_blank" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </nav>
+
+            <!-- Side dash navigation -->
+            <nav class="side-dash-nav">
+                <a href="#top" aria-label="Top of page"></a>
+                <a href="#end" aria-label="End of page"></a>
+            </nav>
+
+            <a href="/TR/ÇİFT ÇIKIŞLI GÜÇ KAYNAĞI.html" class="lang-switch">TR</a>
+
+            <!-- Main -->
+            <div id="main">
+                <section class="post">
+                    <header class="major">
+                        <h1>DUAL OUTPUT POWER SUPPLY</h1>
+                        <p>While working on my personal workshop i really wanted a power supply that could provide dual outputs for testing purposes, so i decided to build one myself instead of buying one. A power supply that can supply both AC and DC outputs.</p>
+                    </header>
+
+                    <!-- Main/hero image -->
+                    <div class="image main">
+  <div class="slideshow-wrap" data-slideshow="1">
+  <div class="slideshow-track">
+    <img src="/images/Q1.jpeg" alt="" />
+    <img src="/images/Q2.jpeg" alt="" />
+    <img src="/images/Q3.jpeg" alt="" />
+    <img src="/images/Q4.jpeg" alt="" />
+    <img src="/images/Q5.jpeg" alt="" />
+    <img src="/images/Q6.jpeg" alt="" />
+    <img src="/images/Q7.jpeg" alt="" />
+    <img src="/images/Q8.jpeg" alt="" />
+    <img src="/images/Q9.jpeg" alt="" />
+    <img src="/images/Q10.jpeg" alt="" />
+  </div>
+  <button class="ss-arrow ss-prev">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <button class="ss-arrow ss-next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+</div>
+
+                    <p>One of my first projects that i worked on, and it was a great learning experience. This power supply can give up to 30V/10A DC output and a 0-24V/3A AC output, using a combination of transformers and rectifiers, and a voltage/ampere regulation circuit consists of multiple MOSFETS.
+                       Since it was my first project, it was both intriguing and challenging. One of the major problems i faced was not properly calculating the power requirements for each output which caused the potentiometer to overheat, i also had an overheating issues in both the transformer and the MOSFETS, so i decided to install a cooling system for the power supply. Over all the project came together very well and helped me gain a solid foundation for future projects.</p>
+
+                       <a id="end"></a>
+
+                    <!-- Optional: back button -->
+                    <ul class="actions special">
+                        <li><a href="/EN/HOME.html" class="button">← Back to Projects</a></li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Footer (copy your exact footer here) -->
+            <footer id="footer">
+                <!-- ...same footer as HOME.html... -->
+            </footer>
+
+            <div id="copyright">
+                <ul><li>&copy; Talal soufi Portfolio</li><li>Design: <a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank">METRO</a></li></ul>
+            </div>
+
+        </div>
+
+        <script src="/assets/js/jquery.min.js"></script>
+        <script src="/assets/js/jquery.scrollex.min.js"></script>
+        <script src="/assets/js/jquery.scrolly.min.js"></script>
+        <script src="/assets/js/browser.min.js"></script>
+        <script src="/assets/js/breakpoints.min.js"></script>
+        <script src="/assets/js/util.js"></script>
+        <script src="/assets/js/main.js"></script>
+        <div id="lightbox-overlay">
+  <button id="lb-close">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+    </svg>
+  </button>
+  <button class="lb-arrow" id="lb-prev">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <img id="lb-img" src="" alt="" />
+  <button class="lb-arrow" id="lb-next">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</div>
+        <script>
+document.querySelectorAll('.slideshow-wrap').forEach(wrap => {
+  const track = wrap.querySelector('.slideshow-track');
+  let imgs = Array.from(track.querySelectorAll('img'));
+  const firstClone = imgs[0].cloneNode(true);
+  track.appendChild(firstClone);
+
+  imgs = Array.from(track.querySelectorAll('img'));
+
+  let current = 0;
+  let timer = null;
+  const realCount = imgs.length - 1;
+
+  let isTransitioning = false;
+
+  function goTo(index, animate = true) {
+    current = index;
+    track.style.transition = animate ? 'transform 0.5s ease' : 'none';
+    track.style.transform = `translateX(-${current * 100}%)`;
+    if (animate) {
+      isTransitioning = true;
+      setTimeout(() => { isTransitioning = false; }, 500);
+    }
+  }
+
+  function startTimer() {
+    timer = setInterval(() => {
+      goTo(current + 1);
+    }, 5000);
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    startTimer();
+  }
+
+  track.addEventListener('transitionend', () => {
+    if (current === realCount) {
+      current = 0;
+      goTo(0, false);
+    }
+  });
+
+  goTo(0, false);
+  startTimer();
+
+  wrap.querySelector('.ss-prev').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isTransitioning) return;
+    if (current === 0) {
+      goTo(realCount, false);
+      requestAnimationFrame(() => requestAnimationFrame(() => goTo(realCount - 1)));
+    } else {
+      goTo(current - 1);
+    }
+    resetTimer();
+  });
+
+  wrap.querySelector('.ss-next').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isTransitioning) return;
+    goTo(current + 1);
+    resetTimer();
+  });
+
+  const overlay = document.getElementById('lightbox-overlay');
+  const lbImg = document.getElementById('lb-img');
+
+  wrap.addEventListener('click', () => {
+    lbImg.src = imgs[Math.min(current, realCount - 1)].src;
+    overlay.dataset.index = current;
+    overlay._imgs = imgs.slice(0, realCount);
+    overlay.classList.add('active');
+  });
+});
+
+const overlay = document.getElementById('lightbox-overlay');
+const lbImg = document.getElementById('lb-img');
+
+document.getElementById('lb-close').addEventListener('click', () => overlay.classList.remove('active'));
+overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
+
+document.getElementById('lb-prev').addEventListener('click', (e) => {
+  e.stopPropagation();
+  let i = (parseInt(overlay.dataset.index) - 1 + overlay._imgs.length) % overlay._imgs.length;
+  overlay.dataset.index = i;
+  lbImg.src = overlay._imgs[i].src;
+});
+
+document.getElementById('lb-next').addEventListener('click', (e) => {
+  e.stopPropagation();
+  let i = (parseInt(overlay.dataset.index) + 1) % overlay._imgs.length;
+  overlay.dataset.index = i;
+  lbImg.src = overlay._imgs[i].src;
+});
+</script>
+
+<script>
+(function(){
+  const sections = {
+    top: document.getElementById('top'),
+    end: document.getElementById('end')
+  };
+  const navLinks = document.querySelectorAll('.side-dash-nav a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const target = document.getElementById(this.getAttribute('href').slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function updateActive(){
+    const keys = Object.keys(sections).filter(key => sections[key]);
+    let currentId = keys[0];
+
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2);
+
+    if (atBottom) {
+      currentId = keys[keys.length - 1];
+    } else {
+      const scrollPos = window.scrollY + window.innerHeight / 2;
+      keys.forEach(key => {
+        if (sections[key].offsetTop <= scrollPos) currentId = key;
+      });
+    }
+
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateActive);
+  updateActive();
+})();
+
+(function(){
+  const langBtn = document.querySelector('.lang-switch');
+  const main = document.getElementById('main');
+
+  function updateLangBtn(){
+    if (!main || !langBtn) return;
+    const mainRect = main.getBoundingClientRect();
+    const btnRect = langBtn.getBoundingClientRect();
+    const mainTopY = mainRect.top + window.scrollY;
+
+    const btnCenterX = btnRect.left + (btnRect.width / 2);
+
+    const pastMainTop = (window.scrollY + 10) >= mainTopY;
+    const buffer = 10; // pixels of tolerance
+const overMainHorizontally = btnCenterX >= (mainRect.left - buffer) && btnCenterX <= (mainRect.right + buffer);
+
+    if (pastMainTop && overMainHorizontally) {
+      langBtn.classList.add('alt');
+    } else {
+      langBtn.classList.remove('alt');
+    }
+  }
+
+  window.addEventListener('scroll', updateLangBtn);
+  window.addEventListener('resize', updateLangBtn);
+  updateLangBtn();
+})();
+</script>
+
+    </body>
+</html>
