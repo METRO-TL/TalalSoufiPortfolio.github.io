@@ -4,8 +4,8 @@
         <title>Project Name — TALAL SOUFI PORTFOLIO</title>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-        <link rel="stylesheet" href="/assets/css/main.css" />
-        <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+        <link rel="stylesheet" href="../assets/css/main.css" />
+        <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
         <style>
   .slideshow-wrap {
   position: relative;
@@ -182,14 +182,14 @@
 
             <!-- Header -->
             <header id="header">
-                <a href="/TR/ANA SAYFA.html" class="logo">ANA SAYFA</a>
+                <a href="../TR/ANA SAYFA.html" class="logo">ANA SAYFA</a>
             </header>
 
             <!-- Nav -->
             <nav id="nav">
                 <ul class="links">
-                    <li><a href="/TR/ANA SAYFA.html">ANA SAYFA</a></li>
-                    <li><a href="/TR/HAKKINDA.html">HAKKINDA</a></li>
+                    <li><a href="../TR/ANA SAYFA.html">ANA SAYFA</a></li>
+                    <li><a href="../TR/HAKKINDA.html">HAKKINDA</a></li>
                 </ul>
                 <ul class="icons">
                     <li><a href="https://www.instagram.com/tl_metro/?hl=en" target="_blank" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
@@ -208,7 +208,7 @@
                 <a href="#end" aria-label="End of page"></a>
             </nav>
 
-            <a href="/EN/PCB DESIGNS AND SCHEMATICS.html" class="lang-switch">EN</a>
+            <a href="../EN/PCB DESIGNS AND SCHEMATICS.html" class="lang-switch">EN</a>
 
             <!-- Main -->
             <div id="main">
@@ -220,7 +220,7 @@
 
                         <h3 id="stmboard" style="text-align:center; margin-top:2em;">ÖZEL STM32 KARTI</h3>
 
-                        <p>İlk özel PCB tasarımım, STM32 tabanlı bir mikrodenetleyici geliştirme kartıydı. Bu kart, <a href="/TR/PROJELER.html#axisrobot">2 Eksenli Nesne Algılamalı Denge Platformu</a> projesi için tasarlandı. Özel kart, platformun dengesini sağlayan servo motorların kontrol edilmesine yardımcı olur.</p>
+                        <p>İlk özel PCB tasarımım, STM32 tabanlı bir mikrodenetleyici geliştirme kartıydı. Bu kart, <a href="../TR/PROJELER.html#axisrobot">2 Eksenli Nesne Algılamalı Denge Platformu</a> projesi için tasarlandı. Özel kart, platformun dengesini sağlayan servo motorların kontrol edilmesine yardımcı olur.</p>
                         
                         <p>Kart üzerinde bir STM32F103C8Tx mikrodenetleyicisi ve iki adet voltaj regülatörü bulunmaktadır: 12V'dan 5V'a düşüren bir buck dönüştürücü ile 5V'dan 3V'a düşüren bir buck dönüştürücü. Ayrıca programlama ve hata ayıklama işlemleri için bir USB-Seri dönüştürücü de içermektedir.</p>
                     </header>
@@ -229,9 +229,9 @@
                     <div class="image main">
   <div class="slideshow-wrap" data-slideshow="1">
   <div class="slideshow-track">
-    <img src="/images/M1.png" alt="" />
-    <img src="/images/M2.png" alt="" />
-    <img src="/images/M3.png" alt="" />
+    <img src="../images/M1.png" alt="" />
+    <img src="../images/M2.png" alt="" />
+    <img src="../images/M3.png" alt="" />
   </div>
   <button class="ss-arrow ss-prev">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -250,7 +250,7 @@
 
                         <h3 id="loadboard" style="text-align:center; margin-top:2em;">YÜK KARTI</h3>
 
-                    <p><a href="/TR/LABORATUVAR ÖLÇEĞİNDE AKILLI ŞEBEKE TEST DÜZENEĞİ.html">Laboratuvar Ölçeğinde Akıllı Şebeke Test Düzeneği</a> projesini geliştirirken, şehirlerin elektrik tüketim profillerini simüle edebilmek için özel bir yük kartı tasarlamak istedik. Isı dağılımı ile ilgili endişeler nedeniyle bu kartı ana karta dahil etmek yerine sıfırdan ayrı bir kart olarak tasarladım.</p>
+                    <p><a href="../TR/LABORATUVAR ÖLÇEĞİNDE AKILLI ŞEBEKE TEST DÜZENEĞİ.html">Laboratuvar Ölçeğinde Akıllı Şebeke Test Düzeneği</a> projesini geliştirirken, şehirlerin elektrik tüketim profillerini simüle edebilmek için özel bir yük kartı tasarlamak istedik. Isı dağılımı ile ilgili endişeler nedeniyle bu kartı ana karta dahil etmek yerine sıfırdan ayrı bir kart olarak tasarladım.</p>
 
                     <p>Kart üzerinde yük dirençleri ve LED şeritleri için bir LED gecikme devresi bulunmaktadır. Üç adet 22Ω 50W direnç ve bir adet 47Ω 20W direnç içermektedir. Direnç yükleri, 4 konumlu çok kademeli bir anahtar aracılığıyla seçilebilmektedir. İlk kademe en düşük yük seviyesidir ve yalnızca LED şeritlerinin tüketimini içerir (direnç yükü yoktur). İkinci kademede 47Ω 20W direnç devreye girer ve LED şeritlerinin tüketimi hariç 24V'ta yaklaşık 0,5A akım çeker. Üçüncü kademede tek bir 22Ω 50W direnç kullanılır ve LED şeritleri hariç 24V'ta yaklaşık 1A akım çeker. Dördüncü kademede ise paralel bağlı iki adet 22Ω 50W direnç bulunur ve LED şeritleri hariç 24V'ta yaklaşık 2,1A akım çeker.</p> 
                     
@@ -260,8 +260,8 @@
                     <div class="image main">
   <div class="slideshow-wrap" data-slideshow="1">
   <div class="slideshow-track">
-    <img src="/images/M6.png" alt="" />
-    <img src="/images/M7.png" alt="" />
+    <img src="../images/M6.png" alt="" />
+    <img src="../images/M7.png" alt="" />
   </div>
   <button class="ss-arrow ss-prev">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -280,14 +280,14 @@
 
                         <h3 id="comboard" style="text-align:center; margin-top:2em;">HABERLEŞME GENİŞLETME KARTI</h3>
 
-                    <p><a href="/TR/LABORATUVAR ÖLÇEĞİNDE AKILLI ŞEBEKE TEST DÜZENEĞİ.html">Laboratuvar Ölçeğinde Akıllı Şebeke Test Düzeneği</a> projesi için tasarlanmış basit bir haberleşme genişletme kartıdır. Ana sisteme ek cihazların bağlanabilmesini sağlar. Harici cihazların bağlanması için iki adet Type-B USB portu ile birlikte, ters gerilim koruması sağlayan diyot korumalı bir LED gösterge içermektedir.</p>
+                    <p><a href="../TR/LABORATUVAR ÖLÇEĞİNDE AKILLI ŞEBEKE TEST DÜZENEĞİ.html">Laboratuvar Ölçeğinde Akıllı Şebeke Test Düzeneği</a> projesi için tasarlanmış basit bir haberleşme genişletme kartıdır. Ana sisteme ek cihazların bağlanabilmesini sağlar. Harici cihazların bağlanması için iki adet Type-B USB portu ile birlikte, ters gerilim koruması sağlayan diyot korumalı bir LED gösterge içermektedir.</p>
 
                     <!-- A second image, fits the content width -->
                     <div class="image main">
   <div class="slideshow-wrap" data-slideshow="1">
   <div class="slideshow-track">
-    <img src="/images/M8.png" alt="" />
-    <img src="/images/M9.png" alt="" />
+    <img src="../images/M8.png" alt="" />
+    <img src="../images/M9.png" alt="" />
   </div>
   <button class="ss-arrow ss-prev">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -306,16 +306,16 @@
 
                         <h3 id="mainboard" style="text-align:center; margin-top:2em;">ANA/MANTIK KARTI</h3>
 
-                        <p>Bu kart, <a href="/TR/LABORATUVAR ÖLÇEĞİNDE AKILLI ŞEBEKE TEST DÜZENEĞİ.html">Laboratuvar Ölçeğinde Akıllı Şebeke Test Düzeneği</a> projesinin ana mantık kartıdır. Sistemin merkezi işlem birimini barındırır ve sistemdeki çeşitli bileşenler arasındaki haberleşmeyi yönetir.</p>
+                        <p>Bu kart, <a href="../TR/LABORATUVAR ÖLÇEĞİNDE AKILLI ŞEBEKE TEST DÜZENEĞİ.html">Laboratuvar Ölçeğinde Akıllı Şebeke Test Düzeneği</a> projesinin ana mantık kartıdır. Sistemin merkezi işlem birimini barındırır ve sistemdeki çeşitli bileşenler arasındaki haberleşmeyi yönetir.</p>
 
-                        <p>Kart üzerinde ana mikrodenetleyici olarak bir ATMEGA2560 ve kablosuz haberleşme için bir ESP8266 bulunmaktadır. Analog ve dijital akım/gerilim sensörleri, voltaj regülatörleri, buzzer, hata kodları ve sistem durumunu göstermek için programlanabilir çıkış terminalleri ile gerektiğinde ek özellikler eklenebilmesi için ilave programlanabilir çıkış terminalleri içeren bu kart, tüm sistemin merkezini oluşturmaktadır. 16 MHz hızında çalışabilen kart, <a href="/TR/PCB TASARIMLARI VE ŞEMALAR.html#comboard">Haberleşme Genişletme Kartı</a> kullanılarak programlanabilir ve hata ayıklama işlemleri için de kullanılabilir. Ayrıca kart üzerinde koruma diyotları da bulunmaktadır.</p>
+                        <p>Kart üzerinde ana mikrodenetleyici olarak bir ATMEGA2560 ve kablosuz haberleşme için bir ESP8266 bulunmaktadır. Analog ve dijital akım/gerilim sensörleri, voltaj regülatörleri, buzzer, hata kodları ve sistem durumunu göstermek için programlanabilir çıkış terminalleri ile gerektiğinde ek özellikler eklenebilmesi için ilave programlanabilir çıkış terminalleri içeren bu kart, tüm sistemin merkezini oluşturmaktadır. 16 MHz hızında çalışabilen kart, <a href="../TR/PCB TASARIMLARI VE ŞEMALAR.html#comboard">Haberleşme Genişletme Kartı</a> kullanılarak programlanabilir ve hata ayıklama işlemleri için de kullanılabilir. Ayrıca kart üzerinde koruma diyotları da bulunmaktadır.</p>
 
                         <!-- A second image, fits the content width -->
                     <div class="image main">
   <div class="slideshow-wrap" data-slideshow="1">
   <div class="slideshow-track">
-    <img src="/images/M4.png" alt="" />
-    <img src="/images/M5.png" alt="" />
+    <img src="../images/M4.png" alt="" />
+    <img src="../images/M5.png" alt="" />
   </div>
   <button class="ss-arrow ss-prev">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -336,7 +336,7 @@
 
                     <!-- Optional: back button -->
                     <ul class="actions special">
-                        <li><a href="/TR/ANA SAYFA.html" class="button">← Projelere Dön</a></li>
+                        <li><a href="../TR/ANA SAYFA.html" class="button">← Projelere Dön</a></li>
                     </ul>
                 </section>
             </div>
@@ -354,13 +354,13 @@
 
         </div>
 
-        <script src="/assets/js/jquery.min.js"></script>
-        <script src="/assets/js/jquery.scrollex.min.js"></script>
-        <script src="/assets/js/jquery.scrolly.min.js"></script>
-        <script src="/assets/js/browser.min.js"></script>
-        <script src="/assets/js/breakpoints.min.js"></script>
-        <script src="/assets/js/util.js"></script>
-        <script src="/assets/js/main.js"></script>
+        <script src="../assets/js/jquery.min.js"></script>
+        <script src="../assets/js/jquery.scrollex.min.js"></script>
+        <script src="../assets/js/jquery.scrolly.min.js"></script>
+        <script src="../assets/js/browser.min.js"></script>
+        <script src="../assets/js/breakpoints.min.js"></script>
+        <script src="../assets/js/util.js"></script>
+        <script src="../assets/js/main.js"></script>
         <div id="lightbox-overlay">
   <button id="lb-close">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
